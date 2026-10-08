@@ -3,6 +3,451 @@ Digichem
 --------
 
 
+v8.0.0
+________________________________
+
+
+New features
+============================
+
+- 2026-10-06: added support for 'default' keyword as a filter option to result program
+- 2026-10-06: added db_name param to Firestore_job_database
+- 2026-05-24: switched reports to using human_method_type property from alignment classes
+- 2024-08-08: added ability to specify alignment method on the command line
+- 2026-09-17: job q program now limits from the most recent jobs, not the oldest
+- 2026-08-18: unavailable nodes are now hidden by default
+- 2026-08-18: stopped creating double licenses for cloud only sign-ups
+- 2026-08-18: added hubspot email functionality to stripe endpoint
+- 2026-08-18: added customer deleted endpoint
+- 2026-08-18: also listen for subscription cancel events
+- 2026-08-18: enabled update_subscription endpoint
+- 2026-08-18: added update_subscription endpoint
+- 2026-08-11: added missing background-tasks
+- 2026-08-11: added further endpoints for stripe
+- 2026-08-11: added initial version of stripe endpoint
+- 2026-08-11: added initial versions of stripe endpoints
+- 2026-08-11: added better error reporting when lacking policy permissions
+- 2026-08-11: added support for multiple license policies and restricting access based on policy
+- 2026-08-06: updated programs to use bundled binaries as defaults
+- 2026-08-04: updated authorship info
+- 2026-08-03: updated to new digilib/digichem structure
+- 2026-07-21: enabled authentication for v0 api
+- 2026-07-21: migrated store_in_db and poll_interval options
+- 2026-07-21: migrated structure from calculation to destination
+- 2026-07-17: migrated scratch options from calculation objects to destination objects
+- 2026-07-20: updated build-static to latest xTB versions
+- 2026-07-17: CREST, CENSO, xtb, xtb4stda, and std2 now use the pre-compiled digichem binaries by default
+- 2026-07-16: added build-static files as sub-module
+- 2026-07-15: increased xTB density cube step-size to 0.5
+- 2026-07-14: removed the broken GFN0-xTB method
+- 2026-07-14: added OMP_NUM_THREADS to slurm templates to cover numpy and other libs loading openmp too early for us to change threads
+- 2026-07-14: enabled density fitting by default on most PySCF calculations
+- 2026-07-14: disabled opt/freq combined jobs for PySCF as density fitting is poorly supported here
+- 2026-07-14: permitted some method fields to be set in api submissions
+- 2026-07-10: added library_path options for xTB, xtb4stda, and std2
+- 2026-07-10: improved logging support for xTB and other programs that print info to stderr
+- 2026-07-09: xtb now only writes density.cube files if a report has bene requested
+- 2026-07-08: PySCF now supports ECPs
+- 2026-07-08: added better clean-up options for xTB and PySCF with sTDA
+- 2026-07-06: updated sTD-DFT calculations for PySCF to reduce number of orbitals and set function exchange
+- 2026-07-06: pyscf now passes std2_log_file to parse if one exists
+- 2026-07-06: added std2_log_file_path property to Std2_mixin
+- 2026-07-06: added support for calculating sTDA states with pyscf wavefunction
+- 2026-07-03: increased step size for xtb density plots
+- 2026-07-03: xtb excited states now only render HOMO+3 to LUMO-3
+- 2026-07-02: added support for xTB excited states
+- 2026-07-01: added ability to render total density for xTB
+- 2026-07-01: added ability to write xTB xcontrol
+- 2026-07-01: initial calc definitions for xTB
+- 2026-07-01: added support for generating images with xTB
+- 2026-07-01: added initial support for xTB
+- 2026-06-29: reduced general api access level to just USER, set submission endpoints as LICENSE
+- 2026-06-18: profiling steps can now be given in decimals
+- 2026-06-15: added option to toggle the slow spin-dipole interaction in PySCF NMR coupling
+- 2026-06-15: license update is now run as a background task
+- 2026-06-15: updated envs
+- 2026-06-15: added function to auto update licenses
+- 2026-06-15: expanded digichemd to support env
+- 2026-06-05: switched default PySCF geometry solver to geometric
+- 2026-06-03: set local methods to hidden
+- 2026-05-19: added error reporting when trying to submit a method that does not exist
+- 2026-05-19: adjusted API for jobs to better include relationships
+- 2026-05-08: added support for submitting matrices with IDs & overrides
+- 2026-05-08: added initial support for supplying overrides for library methods
+- 2026-04-28: switched header in emails to inverted design
+- 2026-04-28: added domain to email CID
+- 2026-04-28: added HTML email template
+- 2026-04-27: added initial implementation of server mail
+- 2026-04-29: jwt signing can now use either RSA or ECDSA keys
+- 2026-04-24: added billing
+- 2026-04-22: servers now check cert age before refreshing
+- 2026-04-22: added more authentication levels to server endpoints
+- 2026-04-22: switched JWT key auth to using server certs
+- 2026-04-21: digichemd executable now includes server by default
+- 2026-04-20: added digichemd startup script
+- 2026-04-20: updated service script
+- 2026-04-20: added service file for running with systemd
+- 2026-04-20: server objects now write their PID to a plaintext PID file
+- 2026-04-17: removed debugging
+- 2026-04-17: added temp debugging to slurm calls
+- 2026-04-15: added get_billing endpoint
+- 2026-04-15: added supports_billing property to destinations
+- 2026-04-14: SLURM account data is now returned in a proper hierarchy
+- 2026-04-14: added more descriptive error message for missing db
+- 2026-04-14: added initial endpoint for fetching billing
+- 2026-04-14: added get_billing_account() and get_billing() methods to SLURM
+- 2026-04-13: added BILLING status
+- 2026-04-13: added get_share_data() method
+- 2026-04-13: added support for using the submitting user's ID as the billing account
+- 2026-04-13: added support for sshare command
+- 2026-04-11: added better error message for when no local user credentials are available
+- 2026-04-11: added db_name property to database for better error reporting
+- 2026-04-10: added initial billing support to SLURM
+- 2026-04-10: added get_local_user() function
+- 2026-04-10: added user set and user info programs
+- 2026-04-10: added ability to specify login duration
+- 2026-04-10: added local user login functions
+- 2026-04-09: added abiltiy for server to listen on all hosts, added port to server config, and allowed 0 for keep_alive
+- 2026-04-08: greatly expanded firestore support
+- 2026-04-08: added better debug info when submitting info to DB after job completion
+- 2026-04-02: added better error reporting when parsing a malformed method
+- 2026-04-02: improved error messages in server locking
+- 2026-04-02: directory endpoint now uses user run dir
+- 2026-04-02: added option to disable combined reports
+- 2026-04-02: multi-user servers now use separate run dirs for each user
+- 2026-04-02: added safe_access to some server endpoints
+- 2026-03-23: switched firestore to use bulk_writer()
+- 2026-03-21: added better interfaces for fetching results from mongita and firestore DBs
+- 2026-03-21: removed unsupported unqlite
+- 2026-03-20: added initial user permission protection to job DB
+- 2026-03-20: added initial support for userIds in job and result database
+- 2026-03-20: added users/self endpoint
+- 2026-03-20: added /users/self end point to test user mechanism
+- 2026-03-20: Server now issues a warning if there is no authentication enabled at all
+- 2026-03-20: added authentication to all endpoints
+- 2026-03-20: added better error logging for user auth and added config option to enable or disable user auth
+- 2026-03-19: added initial ability to authorise users
+- 2026-03-18: finished adding support for firebase for main functions
+- 2026-03-18: started adding support for status keywords
+- 2026-03-18: added Status_keywords type
+- 2026-02-05: switched to async version of async_dir_size
+- 2026-01-22: the directories/usage endpoint now returns user consumed file space
+- 2026-01-22: added better error reporting when fetching a result that doesn't exist
+- 2026-01-14: added default search limit to help text
+- 2026-01-09: the result/all endpoint now returns all fields (not just metadata) again
+- 2026-01-09: removed unsupported formula attribute from si endpoints
+- 2026-01-09: added formula property to v1 molecule endpoint
+- 2026-01-08: tweaked molecule conversion endpoints to deal with files directly
+- 2026-01-07: get_all_results now only returns metadata
+- 2026-01-06: removed jobs/files/archive endpoint as no-longer required
+- 2026-01-06: added support for the gzip middleware to reduce transfer size
+- 2026-01-05: better headers for compressed files
+- 2026-01-05: added .sir, .si, and .sim to list of supported MIME types
+- 2025-12-04: added better error reporting for molecule conversions
+- 2025-11-12: added endpoints for queues/programs discover
+- 2025-11-12: added is_running() method to Discover class
+- 2025-11-12: added v1 endpoint for directory usage
+- 2025-11-12: moved general Relationship schema model to separate file
+- 2025-11-11: added missing endpoint for v1/results/{id}
+- 2025-11-11: API links now use V1 prefix
+- 2025-11-11: removed trailing slashes from endpoints
+- 2025-11-11: API return types are now single tense
+- 2025-11-11: added better detection of media-types for file endpoints, and added content-length header where appropriate
+- 2025-11-11: added stat_file() method to Jobs
+- 2025-11-11: added endpoints for file downloads
+- 2025-11-11: limited types for Job type
+- 2025-11-11: added v1 endpoints for queues
+- 2025-11-07: added molecules and results routes
+- 2025-11-07: added initial endpoint for V1 results
+- 2025-11-07: added V1 endpoints for molecules
+- 2025-11-07: tightened up allowed types for method schemas
+- 2025-11-07: removed unused method endpoint
+- 2025-11-07: added endpoint for fetching methods
+- 2025-11-07: made method node endpoint more JSON API compliant
+- 2025-11-06: improved method nodes endpoint
+- 2025-11-05: started adding v1 API for methods
+- 2025-11-04: added v1 endpoint for settings
+- 2025-11-04: added job/matrix end point for submitting batch jobs
+- 2025-10-28: initial implementation of Job API
+- 2025-10-28: submit manager now returns job IDs
+- 2025-10-28: added initial implementation of v1 API for jobs
+- 2025-10-27: split api into versions
+- 2026-01-07: added timeout_graceful_shutdown config for server
+- 2026-03-18: added skip and limit options to job program
+- 2026-03-18: added workaround for firestore not supporting skip
+- 2026-03-18: initial work adding support for firestore as a DB backend for jobs
+- 2026-02-27: added initial firestore support
+- 2026-02-05: added the no_edit property to deprecated options
+- 2026-02-05: removed cubegen and formchk external options
+- 2026-02-05: deprecated old report/program options in config (appropriate programs are now automatically retreived from the lib)
+- 2026-02-05: added new get_program() method to library
+
+Bugfixes
+============================
+
+- 2026-10-07: PySCF now properly supports scf['iterations']
+- 2026-10-05: fixed tinyDB IDs missing initial zero characters
+- 2026-10-05: fixed library path arguments sometimes getting mangled when edited in the terminal interface
+- 2026-10-05: fixed get_node_children endpoint
+- 2026-09-30: fixed Turbomole calculations not applying SCS paramaters correctly
+- 2026-09-29: fixed Turbomole calculations not placing some temp files in the scratch location
+- 2026-09-29: fixed not being able to specify scs params for Turbomole
+- 2026-09-29: fixed typo in report resulting in wrong style for fractions
+- 2026-09-21: the same
+- 2026-09-21: fixed Orca dcorr correction using the wrong type
+- 2026-09-18: fix for series calculations being submitted twice
+- 2026-09-18: fixed typo in Series
+- 2026-09-18: fixed jobs endpoint crashing if slurm disappears
+- 2026-09-16: fixed missing combined reports
+- 2026-09-16: fixed username missing from job q command
+- 2026-09-14: fixed missing profiling data for PySCF
+- 2026-09-14: fixed not being able to submit when sending overrides
+- 2026-09-14: fixed method overrides
+- 2026-09-03: fixed various Gaussian cube maker objects not inheriting cubegen executable
+- 2026-09-02: fixed various crashed caused by attempting to update a job that's not recorded in the job db
+- 2026-09-02: fixed mongita job db error messages referring to 'results' instead if 'jobs'
+- 2026-09-01: fixed missing gaussian reports
+- 2026-09-01: fixed series calcs not supporting email address
+- 2026-08-30: fixed job queue program not filtering correctly
+- 2026-08-18: fixed push instead of append
+- 2026-08-18: fixed using wrong ID in update endpoint
+- 2026-08-12: fix for when a user adds an additional license
+- 2026-08-12: fixed typo
+- 2026-08-12: slurm allocation should be updated even if the user account already exists
+- 2026-08-12: checkout webhook now checks for 6 licenses instead of just 2
+- 2026-08-11: added missing comma
+- 2026-08-11: fixed missing variables
+- 2026-08-11: fixed endpoint
+- 2026-08-11: fixed call to non-existant pre()
+- 2026-08-11: fixed destination.pre() not being called from resumable configs
+- 2026-08-07: fixed missing program stats
+- 2026-08-06: fixed showing hidden queue usage in API (fixed digichem-desktop#103)
+- 2026-08-04: fixed bundling both digichem and digilib into same dir
+- 2026-07-21: fixed v0 auth dependency
+- 2026-07-21: removed deprecated use_username
+- 2026-07-21: fixed trying to access the non-existant calculation.scratch_directory
+- 2026-07-21: fixed failed to load old methods that no longer conform to the modern spec
+- 2026-07-21: fixed import for configurables.Duration
+- 2026-07-20: added back std2_path to Pyscf for backwards compat
+- 2026-07-20: fixed oddities in SLURM
+- 2026-07-17: fixed mixing up binary dirs in freeze
+- 2026-07-17: fixed missing binary folder when freezing
+- 2026-07-15: added missing solvent arg for xtb4stda and missing -rpa flag for std2
+- 2026-07-15: XTB4STDAHOME and STD2HOME are now only set if the relevant options are given
+- 2026-07-14: added missing gas phase functionals
+- 2026-07-14: fixed broken single method submission api
+- 2026-07-09: fixed some options bugs in xTB
+- 2026-07-08: fixed PySCF not being able to mix internal and exchange basis sets
+- 2026-07-08: fixed bug in PySCF write_molden() method
+- 2026-07-07: fixed sometimes rendering hundreds of orbitals with xTB excited states
+- 2026-07-07: fixed copying xtb input file by reading everything into memory at once
+- 2026-07-07: added missing std options to xtb
+- 2026-07-07: removed threshold from xtb excited states
+- 2026-07-01: fixed -p instead of -P in xTB
+- 2026-07-01: fixed bug in PySCF image generator
+- 2026-06-29: fixed bug in mongita job db with user token
+- 2026-06-15: fixed missing billing limit
+- 2026-06-15: missing quote
+- 2026-06-15: perms
+- 2026-06-15: fixed typo
+- 2026-06-15: fixed wrong router
+- 2026-06-15: fixed lingering slash in endpoint
+- 2026-06-15: fixed more naming problems
+- 2026-06-15: fixed wrong endpoint name
+- 2026-06-05: fixed PySCF optimisation not using the final SCF wavefunction, resulting in strange geometry in reports. PySCF geometry calcs now save each geometry step to an xyz file
+- 2026-06-03: added fix for servers on NFS using the same lock file across different nodes, that could leak to strange connection problems
+- 2026-05-19: fixed matrix submit expecting an input field in each method
+- 2026-05-08: fixed assigning to the object rather than dict in override
+- 2026-05-08: fixed trying to merge calc options into destination instead
+- 2026-05-08: fixed using dict as object in new jobs api
+- 2026-05-08: fixed firestore not writing sub collections if no id is provided for the main doc
+- 2026-05-08: fixed firestore crash if certain sub-collections aren't available
+- 2026-04-30: fixed 'uer' instead of 'user' typo
+- 2026-04-30: fixed calculations not storing results under their associated user in the DB
+- 2026-04-29: fixed typo in email template
+- 2026-04-28: fixed not calling send_mail() method
+- 2026-04-27: fixed using incompatible JWT algorithm
+- 2026-04-21: fixed digichem.service trying to start before network is up
+- 2026-04-17: fixed job crashed when no SLURM reason is available
+- 2026-04-17: fixed BILLING status being ignored
+- 2026-04-17: fixed using userID instead of user in call to get_billing_account()
+- 2026-04-15: fixed validation errors on queue usage
+- 2026-04-15: fixed SLURM billing
+- 2026-04-15: fixed missing billing endpoints
+- 2026-04-14: fixed get_billing() not fetching parents properly
+- 2026-04-14: fixed using list to catch exceptions
+- 2026-04-14: fixed some job endpoints not functioning
+- 2026-04-14: fixed some auth errors
+- 2026-04-14: added missing args param for local dbs
+- 2026-04-14: fixed missing assert_user_permissions() method in some result dbs
+- 2026-04-14: fixed mongita using some weird attributes
+- 2026-04-14: fixed tinydb not accepting user param
+- 2026-04-14: create_job_from_id is no longer restricted
+- 2026-04-14: fixed schema for queues
+- 2026-04-14: fixed other lingering references
+- 2026-04-14: fixed wrong import for SINGLE_USER in database
+- 2026-04-13: fixed slurm squeue limited to current user only
+- 2026-04-13: fixed slurm cache always missing
+- 2026-04-11: added missing account option
+- 2026-04-10: updated lingering references
+- 2026-04-10: fixed weird error handling in license info program
+- 2026-04-09: fixed swapped host for local and non local servers
+- 2026-04-08: fixed using wrong firestore db in tests
+- 2026-04-02: fixed crash in job endpoint when streaming an empty file
+- 2026-04-02: fixed wrong server settings type in api
+- 2026-04-02: better handling for server reloading in config save
+- 2026-04-02: fixed locking style sometimes not being correctly set to lockf
+- 2026-04-02: fixed jobs
+- 2026-04-02: fixed user auth not working after adding support for safe_access
+- 2026-04-02: fixed 500 errors when user dir does not exist yet
+- 2026-02-09: fixed 500 errors because of object ids (more work to do here)
+- 2026-01-23: added missing report_path attr to Jobs
+- 2026-01-23: fixed v0 job/patch endpoint
+- 2026-01-22: fixed empty data returned from queues/usage
+- 2026-01-14: fixed default version string
+- 2026-01-14: added missing version attribute to si file schemas
+- 2026-01-14: fixed jobArray over jobMatrix
+- 2026-01-14: removed now uneccessary molecule.pop(formula) from endpoints
+- 2026-01-12: fixed slow db result performance by removing unecessary sort
+- 2026-01-09: included date[after] param in pagination links for result endpoint
+- 2026-01-07: updated method code for API tests
+- 2025-12-03: fixed /v1/methods/actions/parse
+- 2025-12-03: fixed name not being optional in data argument of /v1/methods/actions/parse
+- 2025-12-03: fixed method indices expected to be str not int
+- 2025-11-14: fixed job endpoints returning wrong links
+- 2025-11-04: fixed parallel destination using wrong digichem command
+- 2026-01-07: added fix for server processes sometimes hanging forever on shutdown
+- 2026-02-17: fixed missing imports for job programs
+- 2026-02-06: fixed not handling Gaussian root correctly sometimes
+- 2026-02-05: removed leftover code
+
+Documentation changes
+============================
+
+- 2026-10-08: updated documentation to v8 references
+
+Testing updates
+============================
+
+- 2026-10-07: added tests to check for convergence failure in PySCF
+- 2026-10-06: added better logging for when server fails to start
+- 2026-10-06: fixed failing to start server test intance if no config is available
+- 2026-10-06: fixed Firestore db tests
+- 2026-10-06: added test skip when we can't launch secured dev server
+- 2026-10-06: fixed confusion in importing digilib or digichem version of test options
+- 2026-10-06: fixed some failing tests, removed duplicate util module
+- 2026-07-21: updated tests with new codes
+- 2026-07-14: fixed API tests to accomodate new api
+- 2026-05-07: added test for converting charged files with API
+- 2026-04-15: moved billing test to restricted server section
+- 2026-04-15: added test for billing endpoint
+- 2026-04-14: added tests for restricted server setup
+- 2026-04-14: fixed api tests
+- 2026-04-08: added tests for firestore
+- 2026-03-18: added initial tests for job DB
+- 2026-01-08: added tests for converting text molecule files submitted as binary
+- 2026-01-06: added test for gzip API
+- 2026-01-05: added test for job files
+- 2025-12-12: added test for bulk API results
+- 2025-12-05: finished test for result API
+- 2025-12-05: added tests for fetching results with the API
+- 2025-12-04: added test for queues API
+- 2025-12-04: fixed missing exception in API tests
+- 2025-12-04: added tests for API molecule conversions
+- 2025-12-04: added better error reporting for API tests
+- 2025-12-03: added test for API v1 method parsing
+- 2025-12-03: added more tests for API
+- 2025-12-03: split API job tests
+- 2025-11-17: added initial test for job update
+- 2025-11-14: added initial test for jobs endpoint
+
+Miscellaneous
+============================
+
+- 2026-10-08: updated docs workflow
+- 2026-10-07: bumped version to 8.0.0
+- 2026-10-07: update last modified
+- 2026-10-07: updated references to old repos
+- 2026-10-07: more workspace tweaks
+- 2026-10-07: more workspace tweaks
+- 2026-10-07: added license to workflows
+- 2026-10-06: enable correct cclib version for tests
+- 2026-10-06: added missing digichem-dev executable to workflows
+- 2026-10-06: added test data files to workflow
+- 2026-10-06: added jwt to env
+- 2026-10-06: updated workflows to use new digilib
+- 2026-10-06: removed unused lib file
+- 2026-10-06: downgraded periodictable to <2 to avoid loss of precion
+- 2026-10-06: fix for workflows failing to install cclib
+- 2026-10-06: limited cclib version to < 2
+- 2026-09-30: added install link for digichem7 pointing to current release
+- 2026-09-30: bumped version to pre.21
+- 2026-09-29: bumped to pre.20
+- 2026-09-29: bumped to 7.6.0; updated digilib to 7.5.0
+- 2026-09-21: bumped to pre.19
+- 2026-09-18: bumped to pre.18
+- 2026-09-17: bumped version to pre.17
+- 2026-09-16: bumped to pre.16
+- 2026-09-14: bumped to pre.15
+- 2026-09-03: bumped to pre.14
+- 2026-09-02: bumped version to pre.13
+- 2026-09-01: bumped to pre.11
+- 2026-08-30: bumped version to pre.11
+- 2026-08-18: moved each stripe endpoint to seperate file
+- 2026-08-18: further rearranged webhook code
+- 2026-08-13: moved some digichem specific IDs into auth
+- 2026-08-13: moved webhook endpoints to separate directory
+- 2026-08-04: bumped to 8.0.0-pre.10
+- 2026-08-03: Updated to new digilib
+- 2026-07-21: bumped to version 8.0.0-pre.9
+- 2026-07-21: Revert "chore: removed deprecate v0 api"
+- 2026-07-17: update billing commands
+- 2026-07-20: bumped to v8.0.0-pre.8; fixes for xTB parsing and PySCF ECP in builds
+- 2026-07-20: updates to binaries
+- 2026-07-17: adjusted freeze script to account for new assets
+- 2026-07-17: updated to latest version of build-static
+- 2026-07-14: unset default xtb4stda_path
+- 2026-07-14: JWT decode error is no longer printed if no token is provided at all
+- 2026-07-14: bumped to v8.0.0-pre.7
+- 2026-07-10: removed debugging line
+- 2026-07-01: fixed minor typos in pyscf images
+- 2026-06-29: bumped to 8.0.0-pre.6
+- 2026-06-15: renamed license prog
+- 2026-06-15: set execute bit
+- 2026-06-05: bumped version to 8.0.0-pre.5
+- 2026-06-05: updates to billing-commands
+- 2026-06-05: wip: addressing pyscf opt using wrong final SCF method
+- 2026-06-03: fixed not installing digichem8 links
+- 2026-06-03: bumped to 8.0.0-pre.4
+- 2026-06-03: updated billing-commands
+- 2026-06-03: bumped to 8.0.0-pre.3
+- 2026-05-08: temporarily reverted to setting email directly
+- 2026-05-08: update last modified
+- 2026-04-10: moved user validation code out of license.py
+- 2026-04-09: added pyjwt to depends
+- 2026-04-08: removed unused imports
+- 2026-03-21: migrated result database code out of database module into result module (it may move again)
+- 2026-03-20: cleanedup unused imports in directories
+- 2026-03-18: removed deprecate v0 api
+- 2026-02-05: updated imports for v8.x
+- 2026-01-14: minor refactor to Table dumpers; tabulate_data is now a generator
+- 2026-01-14: swapped to pip rdkit over conda as more up to date
+- 2026-01-07: removed unused imports
+- 2025-12-04: removed unused imports
+- 2025-11-17: moved api from data to server
+- 2025-11-17: added hidden import for silico.data.server.app
+- 2025-11-17: added some typing for Server methods
+- 2025-11-14: removed unused imports in directories endpoint
+- 2025-11-07: removed duplicate molecule definition from job endpoint
+- 2025-11-07: removed unused imports
+- 2026-03-17: began migration of database code into separate job and result sections
+- 2026-02-27: deprecated accessing db and table properties directly
+- 2026-02-05: bumped version to 8.0.0
+- 2026-02-05: various refactoring to streamline imports
+- 2026-02-05: moved job status to new file
+- 2026-02-05: moved describe_record() to result
+- 2026-02-05: moved get_server import in config
+
 v7.5.1
 ________________________________
 
@@ -1808,22 +2253,959 @@ v6.2.0
 ________________________________
 
 
+v6.10.1
+________________________________
+
+
 New features
 ============================
 
+- 2026-04-29: increased duration on machine files to reduce check-out frequency
+- 2026-04-29: added network:timeout config option and implemented timeout for requests
+- 2026-04-27: added support for RI-J as well as RI-JK
+- 2026-02-19: added initial support for PySCF density fitting (SCF only for now)
+- 2026-04-22: servers now check cert age before refreshing
+- 2026-02-18: The digichem version is now printed to the main log file
+- 2026-02-02: added new asset binaries to install script
+- 2026-02-02: added new assets to freeze script
+- 2026-02-02: expanded available Crest definitions to include more xtb methods and solvents
+- 2026-02-02: CENSO can now write a single combined report from all sub-molecules
+- 2026-02-02: added calc_output_file_path to CENSO
+- 2026-02-02: num_cpu and memory are now used in CENSO reports
+- 2026-02-02: added inital capability to generate reports from CENSO calcs
+- 2026-02-01: switched some defaults for CENSO
+- 2026-02-01: CENSO will now use the first available Orca/Turbomole calculation when none are specified
+- 2026-02-01: Method_target_options now support a class to match against
+- 2026-02-01: expanded default supported calculation types for CENSO and CREST
+- 2026-01-30: added active_directory to better keep track of calculation output
+- 2026-01-30: added initial implementation of multi_molecule to allow some calculations to submit multiple molecules to a single calc
+- 2026-01-29: added general support for calculation methods spawning multiple children
+- 2026-01-29: added initial functionality to allow methods to spawn multiple child calcs
+- 2026-01-29: added result parsing for CENSO
+- 2026-01-28: CENSO can now take a conformers file from a previous CREST calc
+- 2026-01-28: added initial support for Censo
+- 2026-01-28: added get_result() method for CREST
+- 2026-01-28: added some sensible defaults for crest
+- 2026-01-28: added Solvation_calculation_mixin to Crest
+- 2026-01-28: added initial config for Crest
+- 2026-01-27: added initial support for submitting CREST calculations
+- 2026-01-27: added better error messages for when a license has expired
+- 2025-12-18: NMR table is now sorted by groups
+- 2025-12-12: added number of atoms to NMR coupling table
+- 2025-12-12: added distance threshold for NMR coupling (Orca and PySCF only)
+- 2025-12-11: added NMR bond distance to NMR table
+- 2025-11-28: added NMR table to report
+- 2025-11-21: added Turbomole NMR configs
+- 2025-11-21: added NMR validation function to check that atoms have been selected
+- 2025-11-21: added support for Turbomole NMR
+- 2025-11-21: added support for Gaussian NMR
+- 2025-11-21: added NMR support for PySCF
+- 2025-12-05: switched from old utcnow() to now(datetime.timezone.utc)
+- 2025-11-13: added better description for the auto_path option
+- 2025-11-13: added support for automatically determining the scratch location
+- 2025-11-13: added links dir to store spoofed progam installs
+- 2025-11-13: added initial support for non-standard Gaussian installs
+- 2025-11-10: added some initial groundwork for one-day supporting native mongita queries
+- 2025-11-10: database search commands now accept skip & limit keywords
+- 2025-09-25: added ttl to machine files
+- 2025-09-24: the license set program now aquires a machine file immediately
+- 2025-09-24: added support for offline license files for clusters that don't have outgoing internet connections
+- 2025-09-23: added better error messages for when no license key is set
+- 2025-09-23: added license checking to main progam
+- 2025-09-23: added license set and license info commands
+- 2025-09-23: expanded license functionality to include seperate functions to validate and activate, functions now return useful data
+- 2025-09-23: added code to check license key
+- 2025-08-20: added better error reporting when fetching a job that does not exist
+- 2025-08-20: added support for preventing multithreading in newer starlette versions
+- 2025-08-14: server start command now retuns more information about installation and upgrade potential
+- 2025-08-14: added installation_dir() function to __init__
+- 2025-08-13: added force option to discover endpoints
+- 2025-08-11: added support for parsing binary and text molecule files
+- 2025-08-08: added support for setting config options
+- 2025-08-07: reimplemented auto server shutdown after a timeout
+- 2025-08-07: updated set_config() function to support server reloading and over improvements
+- 2025-08-06: added server --reload command
+- 2025-08-06: added a proper process manager for launching multiple server workers
+- 2025-08-06: added digichem.config.set_config() method for updating settings
+- 2025-08-04: added new endpoints for getting server settings
+- 2025-07-09: added end point to run separate discovery of queues and progs
+- 2025-07-09: added code to allow a running server process to interact with itself
+- 2025-07-08: enabled find in Discover by default
+- 2025-07-08: added support for running server setup from web server
+- 2025-07-08: if no hints are given to setup, various sensible defaults will be tried instead
+- 2025-07-08: added option to disable find searching as well as locate searching in Discover
+- 2025-07-01: added file locking to setup program
+- 2025-07-01: also migrated locate/plocate code to async
+- 2025-07-01: migrate discover code to asyncio
+- 2025-07-01: initial work to moving discover functionality into separate module
+- 2025-06-26: removed http plain auth entirely
+- 2025-06-26: disabled plain http auth as unnecessary now client auth is active
+- 2025-06-26: server start now returns a fresh client cert at each invocation
+- 2025-06-26: added ability for server to issue temp client certs
+- 2025-06-26: scratch space usag is now activated by default
+- 2025-06-26: added better messages when a downgrade is available
+- 2025-06-26: added support for both build and build-testing branches on buildboy
+- 2024-09-11: the program can now automatically check for new versions
+- 2024-09-11: the build target is now stored internally at build time
+- 2025-06-25: added support for custom Orca keywords
+- 2025-06-18: added dummy code for enabling client cert stuff
+- 2025-06-06: increased default define timeout to 5 min for BIG molecules
+- 2025-06-03: added ability to track scratch space file usage
+- 2025-05-28: switched report_output to True by default following from further testing
+- 2025-05-28: added a new scratch:report_output option to control writing the report to the scratch dir, and disabled by default (because performance gains were negligible?)
+- 2025-05-28: added support for writing reports to scratch dir
+- 2025-05-28: added image_hints argument to report objects to allow better prediction of which cubes to pre-generate
+- 2025-05-27: added support for VMD and Batoms multithreading
+- 2025-05-24: report objects now log how many CPUs they use to pre-generate cubes
+- 2025-05-24: added dont_clean option to report.write() to keep intermediate files for later
+- 2025-05-26: updated banner
+- 2025-05-23: added ability to generate cube files in parallel
+- 2025-05-23: updated freeze script to include batoms driver
+- 2025-05-09: added support for jobId in calc results
+- 2025-05-09: added miniId index to job DB
+- 2025-05-09: jobs now use a fullsize uuid, but also support queries based on the first 8 chars (miniID)
+- 2025-05-05: switched to a different method of including spectroscopy results in database sync results without recomputing
+- 2025-05-05: database sync now includes spectroscopy results
+- 2025-05-02: result sets inserted into a DB now include spectroscopy results
+- 2025-04-30: added an --all switch to the result program
+- 2025-04-30: result filters now support an 'all' argument to pass to dump(); added get_default_filters() as a better version of default_filters()
+- 2025-04-29: added first version of post_properties() method
+- 2025-04-29: switched to new calculate() method instead of generate_for_dump()
+- 2025-04-28: added support for Orca 6 changes in orca plot commands
+- 2025-04-28: added support for handling densitiesinfo info files when submitting
+- 2025-04-28: added support for Orca 6 orcaplot
+- 2025-04-22: added default configs for PySCF
+- 2025-04-22: reimplemented performance tracking for PySCF
+- 2025-04-22: added support for dispersion correction for PySCF
+- 2024-09-18: added support for 50-50 excited state calculations
+- 2024-09-18: added support for saving intermediate results of SCF steps
+- 2024-09-18: added better support for the two types of optimisers in PySCF
+- 2024-08-28: added support for alpha/beta orbital rendering with PySCF
+- 2024-08-28: added initial support for rendering PySCF images
+- 2024-08-28: added support for running excited state optimisations with PySCF
+- 2024-08-28: reduced table of singly excited configurations to only show significant contributions
+- 2024-08-28: added support for saving intermediate optimisation steps with PySCF
+- 2024-06-18: added initial checkfile saving for pyscf
+- 2024-06-17: cleaned-up error reporting for failed calcs
+- 2024-06-10: initial support for parsing results with pyscf
+- 2024-06-10: pyscf methods are now saved properly, initial support for emp disp
+- 2024-06-10: enabled post processing for pyscf
+- 2024-06-03: added support for excited state opts with pyscf
+- 2024-06-03: added gradient and solution options to pyscf calculation object
+- 2024-06-02: added support for calculating frequencies with pyscf
+- 2024-06-02: added support for calculating gradients with pyscf
+- 2024-06-02: added support for excited states with pySCF
+- 2024-06-02: added support for SCF solvents with PySCF
+- 2024-06-02: added new monitor function for forked calc engines
+- 2024-06-02: added initial support for pyscf
+- 2025-04-01: the client can now specify a limit for DB sync
+- 2025-04-01: added 100 document limit to dbSync endpoint
+- 2025-03-24: added new parse/si endpoint to convert SI files
+- 2025-03-24: added ability to conver files to arb types
+- 2025-03-21: calc date is now set from the current datetime if it is not available (useful for ORCA)
+- 2025-03-07: added db indices for job DB
+- 2025-03-07: Added new metadata.insert_date property to better keep track of database syncing
+- 2025-03-06: database sync endpoint now uses proper mongita search indexes
+- 2025-03-06: result database records now have a date assigned even if missing one; extra records (HOMO/LUMO energies etc) are now inserted into the DB directly (for easier queries)
+- 2025-03-06: database_sync now returns more fields (HOMO/LUMO etc.)
+- 2025-03-03: database sync now streams results
+- 2025-03-03: added database sync end point
+- 2024-12-06: added full support for detecting Orca 6
+- 2024-12-06: added new trigger file for discovering orca 6
+- 2024-11-19: jobs now return their report paths directly
+- 2024-11-19: the stat endpoint now also returns the associated molecule and calculation folder names
+- 2024-11-13: added file download endpoints to server
+- 2024-11-08: added error handling for method end point
+- 2024-10-25: added slightly better error reporting for Gaussian discover
+- 2024-10-25: moved main 'silico.yaml' file to 'digichem.yaml' for consistency (fixes #148)
+- 2024-10-25: gaussian wrapper script now use shlex for quoting
+- 2024-10-25: any leftover program output is now printed even if the calculation succeeded
+- 2024-10-25: reduced length of post calculation folder names
+- 2024-06-17: added validation for excluding bse for Orca
+- 2024-10-16: added --structure search query for DBs
+- 2024-10-15: image progam will now use a temp working dir if non is available
+- 2024-10-15: increased mim digichem-core version to 6.1.0
+- 2024-10-15: image program now reports rendering errors
+- 2024-10-15: image program will no longer overwrite files it just wrote
+- 2024-10-10: image program now correctly writes one image when writing to a specific location
+- 2024-10-10: image command can now write image files outside of the report directory
+- 2024-10-08: updated logos to non-wonky varients
+- 2024-10-07: added support for cleanup_time in SLURM
+- 2024-10-03: The mail: events option now uses none_to_default
+- 2024-10-02: increased number of log file lines to 100
+- 2024-10-01: calculation manager objects now return a list of submitted calcs (rather than just the count)
+- 2024-10-01: increased the number of lines from the log file included in error messages (addresses #131)
+- 2024-09-30: fixed a few minor errors in program help string
+- 2024-09-30: swapped versioning system to hatchling compatible
+- 2024-09-27: scratch cleanup can now remove files as well as folders
+- 2024-09-27: changed default scratch dir to /tmp
+- 2024-09-27: added new loading bar to setup program
+- 2024-09-27: added a new scratch: expiry calc option to clean up old files
+- 2024-09-26: added a progress indicator to the setup program
+- 2024-09-26: improved logging fo setup command
+- 2024-09-26: Gaussian discover() now uses minor version is available in logging
+- 2024-09-26: setup program now has better version detection and avoids duplicate definitions
+- 2024-09-23: added initial support for Orca frozen core
+- 2024-09-23: added support for FC, Full and Window frozen core keywords in Gussian
+- 2024-09-20: added initial support for frozen core for all calc programs
 - 2024-09-19: added support for Turbomole's frozen core approximation
+- 2024-09-11: switched to safer lockf locks
+- 2024-09-09: decreased JobDB default size to 1000
+- 2024-09-09: added better logging when cleaning up an over-large JobDB
+- 2024-09-09: added code to switch to lockf (but not turned on yet)
+- 2024-08-27: job queue program now offers filters to only show certain jobs
+- 2024-08-19: added new method_class end point
+- 2024-08-16: improved error messages for hold/release
+- 2024-08-16: added release and hold commands
+- 2024-08-16: Added ability to delete jobs and/or update status in server
+- 2024-08-16: SLURM can now detect HELD jobs
+- 2024-08-16: added hold() and release() methods for jobs
+- 2024-08-15: changed format of directory and queue endpoints to lists not dicts
+- 2024-08-15: added new forget function to remove jobs from the DB without deleting files
+- 2024-08-15: added better job deletion logic that also removes directories
+- 2024-08-15: added new digichem metadata file to each calc dir to better identify them
+- 2024-08-14: added delete method to jobs
+- 2024-08-14: added job delete program to clear our the job database
+- 2024-07-24: removed server slow-downg
+- 2024-07-23: added artificial delay to stream for testing
+- 2024-07-23: experiment with streaming JSON responses
+- 2024-07-23: added SANs to server certs
+- 2024-07-23: added TLS support for web-server
+- 2024-07-23: the server will not automatically shutdown after a period of inactivity
+- 2024-07-09: get_method() endpoint now accepts a path-like query variable
+- 2024-07-09: the get_method() endpoint now returns indices
+- 2024-07-08: updates to library endpoint
+- 2024-07-08: updates to library endpoint
+- 2024-07-06: added top-level method fetch end-point
+- 2024-07-06: added option to skip NumForce grad check
+- 2024-07-06: added support for calculating excited state freqs with Turbomole
+- 2024-07-05: added initial endpoint for method library
+- 2024-07-04: added initial endpoint for submitting new calcs
+- 2024-07-04: added status property to submit Manager objects
+- 2024-07-04: switched to using element_dic instead of formula string
+- 2024-07-03: added support for retrieving a method from ID
+- 2024-07-03: reversed ordering of jobs table
+- 2024-07-02: added initial end-point for method parsing
+- 2024-07-02: split parse_method_from_file() into two functions (one taking data from memory)
+- 2024-05-28: Added new HELD status
+- 2024-05-18: split old status endpoint into directories and queues
+- 2024-05-18: changed performance settings for double-hybrid
+- 2024-05-18: Added wPBEPP86 to Orca auto
 
 Bugfixes
 ============================
 
+- 2026-05-08: fixed Local (parallel) calling silico resume (fixes #203)
+- 2026-05-08: fixed missing sub-image labels in reports
+- 2026-04-28: added missing doc depends
+- 2026-02-19: added workaround for PySCF #3136
+- 2026-02-19: fixed duplicate dispersion property in PySCF
+- 2026-02-16: fixed failing to parse Orca Censo calculations with solvents
+- 2026-02-06: builds for CentOS-7.9 no longer have batoms (which is unavailable) set as the default rendering engine
+- 2026-02-12: added missing stderr redirect for PBS
+- 2026-02-03: fixed sometimes not being able to generate reports with Orca CENSO calcs
+- 2026-02-03: fixed using def2-mTZVPP basis set with Turbomole Censo calcs
+- 2026-02-03: added missing libuuid lib from rdkit.libs
+- 2026-02-03: fixed missing lib from rdkit
+- 2026-02-03: fixed not being able to describe Method_target_options that have a default set
+- 2026-02-02: removed synlinks from freeze
+- 2026-02-02: fixed parsing sub molecules in CENSO with solvent
+- 2026-02-02: fixe crest methods being duplicates of each other
+- 2026-02-02: fixed dump_func of Method_target_option
+- 2026-02-02: fixed some job records not being available because the ID is the 'wrong' type
+- 2026-02-02: fixed combined censo report getting lost in the scratch dir
+- 2026-02-02: fixed combined CENSO report not being able to find child reports
+- 2026-02-02: fixed not being able to find calc output from Turbomole CENSO calcs
+- 2026-02-02: fixed not passing memory
+- 2026-02-02: fixed not being able to generate Orca images from a CENSO report
+- 2026-02-02: fixed using calculation.name instead of calculation.molecule_name
+- 2026-02-02: added fix for CENSO orca calcs not being able to find calc output
+- 2026-02-02: fixed not passing xtb_executable as absolute path in CENSO
+- 2026-02-01: fixed calculation.next no longer being available for multi reports
+- 2026-01-30: fixed CENSO turbomole solvent method not in lowercase
+- 2026-01-30: fixed not using lower-case solvent method names in CENSO
+- 2026-01-30: fixed accessing the 'engine' sup option as an attribute
+- 2026-01-30: fixed not converting solvent methods for CENSO
+- 2026-01-30: added missing solvent models from CENSO calcs
+- 2026-01-30: fixed SLURM submissions using the previous slurm ID as the scratch folder name
+- 2026-01-30: fixed missing name in si_iter_from_xyz
+- 2026-01-30: fixed passing next_methods to Digichem_coords instead of prepare
+- 2026-01-29: fixed not using prepare_from_calculation(s)
+- 2026-01-29: fixed PySCF correlation basis sets
+- 2026-01-29: fixed not submitting next calcs in CENSO
+- 2026-01-29: fixed passing gen3D arg to si_iter_from_xyz
+- 2026-01-29: fixed output_coords_list not accounting for charge and mult
+- 2026-01-29: fixed CENSO using the input dir as the working dir
+- 2026-01-29: fixed not using orca absolute path in CENSO wrapper
+- 2026-01-29: added fix for method editor crash if it contains program options
+- 2026-01-28: fixed log file location for CENSO
+- 2026-01-28: fixed not specifying path to turbomole template include
+- 2026-01-28: fixed typo on censo sub program definitions
+- 2026-01-28: fixed wrong paths in Crest program
+- 2026-01-28: fixed not actually returning anything from crest args()
+- 2026-01-28: fixed not setting Crest calc class handle
+- 2026-01-28: fixed invalid escape sequences in Silico_directory
+- 2026-01-28: fixed nonsense error message for validate_performance
+- 2026-01-14: fix for passing wrong argument to database in sync
+- 2026-01-14: added fix for some Torque versions not supporting stream redirection (#195)
+- 2026-01-14: added fix for failing to discover PBS queues (#194)
+- 2025-12-23: increased server worker keep alive so longer running tasks aren't killed early
+- 2026-01-14: fixed slow db result performance by removing unecessary sort on V0
+- 2026-01-12: patch for mongita not supporting skip with no sort
+- 2026-01-12: added performance patch to mongita to not needlessly deepcopy results before returning
+- 2026-01-09: fixed needlessly recreating DB index on every open
+- 2025-12-23: increased server worker keep alive so longer running tasks aren't killed early
+- 2025-12-20: added missing libraries for PySCF
+- 2025-12-19: updated bundled cclib version to include missing NMR support
+- 2025-12-10: fixed formatting issues in NMR table
+- 2025-12-09: fixed NMR table overflowing sometimes
+- 2025-12-09: fixed crash when generating PySCF reports from saved results
+- 2025-12-04: fixed always adding coupling with PySCF NMR
+- 2025-11-21: fixed not strignying
+- 2025-11-21: fixed active_nmr_indices returning nothing
+- 2025-11-21: changed q for white space in nmr.mako to possibly solve missing ncoup section
+- 2025-11-21: fixed typo in nmr.mako
+- 2025-11-21: fixed active_nmr_indices referring to calculation
+- 2025-12-11: added fix for machines that have slightly slow clocks
+- 2025-12-05: fixed passing wrong keyword arg to parse_calculation
+- 2025-12-03: better error reporting when specifying a non-existant job ID
+- 2025-12-03: fixed calling resolve() on Gaussian root, which interfers with symlink spoofing
+- 2025-12-03: added workaround for PySCF issue #3061
+- 2025-11-04: updated to 7.0.3 to fix botched build for 7.0.2
+- 2025-10-31: fixed unnecessary error when changing settings and no server is available
+- 2025-10-30: fixed missing species-data file for PySCF Berny optimisations
+- 2025-10-01: fixed a problem validating licenses when no config directory exists
+- 2025-09-24: fixed returning slightly outdated meta info when just activating a license
+- 2025-09-23: fixed handling license time expiry
+- 2025-09-23: fixed crash when clicking on authorship info
+- 2025-09-22: fixed line encoding problem when parsing molecules with the server
+- 2025-08-26: fixed not wrapping temp dir in Path
+- 2025-08-26: fixed image program potentially overwriting old temp dirs
+- 2025-08-26: fixed pyscf not having date or jobID
+- 2025-08-20: added threading lock to job db to help avoid race condition corruption
+- 2025-08-19: fixed extra status information (path, distro etc) not being printed by digichem info
+- 2025-08-14: fixed uvicorn using spawn method which is incompatible with frozen distributions
+- 2025-08-14: implemented server startup timeouts to prevent hangs on error
+- 2025-08-13: fixed restarting the server for config changes
+- 2025-08-11: possible fix for data mangling in mol parsing
+- 2025-08-11: fixed server having to write molecules to a temp dir to parse them
+- 2025-08-11: fixed potentially closing all worker pipes
+- 2025-08-11: fixed crash on increasing number of server procs
+- 2025-08-11: fixed server dying when a worker closes
+- 2025-08-08: fixed not returning anything from settings endpoint
+- 2025-08-07: fixed overly verbose error in obtaining local destination data
+- 2025-08-06: moved signal overriding behavior to resume progam only
+- 2025-08-04: fixed not dumping all settings
+- 2025-08-04: removed erroneous async endpoints (was there a reason for this?)
+- 2025-07-29: fixed mongita errors in new installs
+- 2025-07-29: fixed mongita errors in new installs
+- 2025-07-10: fixed a typo in parsing CCSD(T) calcs with PySCF
+- 2025-07-10: fixed unnecessary warning messages in cubegen_parallel
+- 2025-07-10: greatly simplified fork_and_monitor() code so the main process runs the program, and the subprocess is used for monitoring. This also fixes a bug in PySCF resulting in deadlocks when running multiple calcs back-to-back
+- 2025-07-09: fixed called server.stop() in the background
+- 2025-07-09: fixed leftover debug code
+- 2025-07-09: fixed duplicate end-point names
+- 2025-07-09: fixed problems with trying to halt server
+- 2025-07-09: fixed server program trying to dump info on both sides of the fork
+- 2025-07-08: fixed catching wrong error in server stop code
+- 2025-07-08: same again, but better
+- 2025-07-08: fixed server crashing noisely when running server stop
+- 2025-07-08: fixed Discover.__init__ not accepting unspecified output
+- 2025-06-30: fixed wrong dependenceis
+- 2025-06-30: fixed passing wrong arguments to Pyscf parse
+- 2025-06-30: _fork_and_monitor() no longer uses an internal function (which cannot be picked easily)
+- 2025-06-30: set default multiprocessing spawn mode to fork
+- 2025-06-30: fixed missing pyscf libraries when freezing
+- 2025-06-30: added data collection for pyscf (and removed hidden import for numpy.ctypes which did nothing)
+- 2025-06-30: added numpy.ctypes as hidden import to build
+- 2025-06-26: fixed CA not being marked as a CA
+- 2025-06-26: added missing hidden imports to build script
+- 2025-06-09: missing symlinks for blender are now setup in install.sh
+- 2025-06-09: fixed trying to check cubes that aren't available
+- 2025-06-09: fixed distracting cleanup error when a report fails
+- 2025-06-09: fixed cubegen pool sometimes making the same file twice
+- 2025-06-06: fixed define timeout error log message being mangled
+- 2025-05-28: added possible fix for some report .html files no-longer being deleted automatically
+- 2025-05-24: fixed report objects not inheriting num_cpu from calculations
+- 2025-05-24: added fix for trying to generate cube precursor files that might not exist
+- 2025-05-24: fixed using name rather than object in pre-generate
+- 2025-05-24: fixed cube-precursor files sometimes being written multiple times when cubegen_parallel: pool
+- 2025-04-30: fixed NMR spectra not being saved automatically at the end of each calculation
+- 2025-05-05: database sync no longer regenerates each result; spectroscopy is now correctly included
+- 2025-05-05: fixed spectroscopy results not being included in DB dump
+- 2025-05-05: updated server program to new parser structure
+- 2025-05-05: fixed new post_properties() function
+- 2025-05-02: fixed not passing options to Json_parser constructor
+- 2025-04-30: fixed calling calculate on nmr rather than the spectrum object
+- 2025-04-30: fixed NMR spectra not being saved automatically at the end of each calculation
+- 2025-04-29: fixed passing None density_info_file for Orca <= 5
+- 2025-04-28: possible fix for .density .densities weirdness
+- 2025-04-28: attempt to fix Orca's weird get_env() method
+- 2025-04-28: fixed passing wrong class types for orca cubes
+- 2025-04-28: added support for using the correct orca definition for generating cubes
+- 2025-04-22: added fix for crash when parsing PySCF grad calcs
+- 2024-09-18: fixed freq support
+- 2024-09-18: some minor fixes
+- 2024-09-11: fixed passing freq object as hessian method for pyscf
+- 2024-08-28: now it works
+- 2024-06-17: pyscf results not containing molecule name
+- 2025-04-01: still fighting with mongita sort
+- 2025-04-01: fixed mongita sort nomenclature
+- 2025-03-24: fixed pydantic typing errors
+- 2025-03-24: fixed using async on non endpoint func in server app
+- 2025-03-21: fixed not using current date in individual programs where necessary
+- 2025-03-21: fixe get_method_part_generic() accidentally set a async
+- 2025-03-21: fixed using unsupported multithreading in server program
+- 2025-03-07: job inserts should also now use a naive datetime
+- 2025-03-07: wip fix with naive vs aware job datetimes
+- 2025-03-07: db sync will no longer choke on faulty records
+- 2025-03-06: fixed database endpoint returning lists
+- 2024-11-26: fixed missing typing import
+- 2024-11-26: and now fixed for Python < 3.10
+- 2024-11-26: fixed overly strict molecule type definition
+- 2024-11-26: fixed trying to print exception as warning in job delete code
+- 2024-11-21: replaced Path.is_relative_to() with custom implementation (not supported until 3.9)
+- 2024-11-19: added missing commit for job.dump()
+- 2024-11-19: fixed missing path attribute in job dump()
+- 2024-11-18: added better type detection for destination memory amounts
+- 2024-11-13: added missing content-type for download end-point
+- 2024-11-13: fixed incorrect locking open method for resume
+- 2024-11-13: fixed missing parsing of coords following dodgy rebase
+- 2024-11-05: fixed startup bugs in server program, greatly improved startup process
+- 2024-10-31: added missing dispersion correction for Orca
+- 2024-10-29: fixed bug in job database submit()
+- 2024-10-29: fix for generating orbitals from archive turbomole calc dirs
+- 2024-10-25: fixed not supporting -o for setup program
+- 2024-10-25: fixed setup program using -o rather than -O for output option
+- 2024-10-25: fixed crash in Gaussian setup if missing minor version
+- 2024-10-25: fixed the urwid palette not being part of the main config
+- 2024-10-25: added explicit .log suffix to output symlink to fix Gaussian
+- 2024-10-25: fixed gaussian crash with long folder names
+- 2024-10-23: fixed method library always reloading from file
+- 2024-10-23: fixed merge problem after rebase in SLURM
+- 2024-10-23: fixed manager progam using both done and self.status (just status is fine)
+- 2024-07-23: changed silico -> digichem in help message
+- 2024-07-09: fixed typo in short_name option
+- 2024-10-16: fixed database slice program not starting up
+- 2024-10-16: image program can now write cube files to specific location
+- 2024-10-14: added fix for method files not loading properly
+- 2024-10-10: fixed some behaviour of the image command; images/cubes are now overwritten by default; the cleanup behaviour is now much improved
+- 2024-10-13: re-build for CentOS Stream 8 to fix cclib; chore: bump to 6.5.1
+- 2024-10-13: fixed broken error message when submitting from a method file
+- 2024-10-02: fixed series calcs referring to old defs
+- 2024-10-01: fixed not resolving methods in library test
+- 2024-10-01: fixed not expanding coord list in submit tests
+- 2024-09-27: fixed bug in checking scratch expiry
+- 2024-09-27: fixed setup program accidentally using only Turbomole calc definitions
+- 2024-09-26: fixed setup program favouring old versions over recent ones
+- 2024-09-26: fixed trying to reference non-existent setups
+- 2024-09-26: fixed logging calls
+- 2024-09-26: fixed not saving in done
+- 2024-09-26: fixed another bug in setup
+- 2024-09-26: fixed not using list over generator
+- 2024-09-26: fixed not updating setup program to new return values of discover()
+- 2024-09-24: fixed not understanding how FrozenCore -n works
+- 2024-09-23: fixed using wrong FC keywords
+- 2024-09-23: fixed orca specific freeze options located in the wrong place
+- 2024-09-23: fixed not stringifying new Gaussian keywords
+- 2024-09-23: fixed using number_virtual not virtual_number
+- 2024-09-20: fixed a typo specifying freeze:threshold was in eV rather than H
 - 2024-09-19: fixed using sub-options as attributed not keys
+- 2024-09-09: increased default timeout for JobDB to 5 mins
+- 2024-08-22: fixed a bug with SLURM returning too many reasons
+- 2024-08-16: fixed incorect type comparisons for new job status
+- 2024-08-16: made file not found error more specific
+- 2024-08-16: fixed storing relative paths in job db
+- 2024-08-16: added better detection for HELD status
+- 2024-08-16: removed incorrectly assigned async defs
+- 2024-08-15: fixed typo in defining flags folder
+- 2024-08-14: fixed wrong comparison to enum
+- 2024-08-14: added delete progam to available job programs
+- 2024-07-23: fixed weird encoding errors with cert SANs
+- 2024-07-09: fixed endpoint name collision between method and library
+- 2024-07-09: fixed get_method endpoint
+- 2024-07-08: fixed missing index
+- 2024-07-08: added WIP fix for indexes sometimes being wrong
+- 2024-07-08: fixed using loader directly instead of loader path
+- 2024-07-08: moved method library end point logic to separate function to share between both endpoint types, fixed inconsistencies between them
+- 2024-07-06: fixed hidden -> show_hidden
+- 2024-07-06: fixed typo
+- 2024-07-06: fixed wrap_unsafe_module no supporting working_directory
+- 2024-07-06: fixed typo in turbomole
+- 2024-07-06: fixed numforce -ex option
+- 2024-07-06: Fixed library endpoint not accepting identifiers correctly
+- 2024-07-04: reduced daemon umask to 077
+- 2024-07-04: dir permissions on server run dir
+- 2024-07-04: fixed accidentally including file extension in mol name
+- 2024-07-04: Fixed not expanding server run path
+- 2024-07-04: fixed not creating server submit dir
+- 2024-07-04: fixed not yet supported formula
+- 2024-07-04: fixed using pydantic objects directly in submit endpoint
+- 2024-07-04: fixed using molecules as methods
+- 2024-07-04: fixed not parsing data from client when trying to submit
+- 2024-07-04: replaced list with correct List type
+- 2024-07-04: fixed parse/molecule end-point not returning formula or setting file name
+- 2024-07-04: fixed not triming dot from babel data type
+- 2024-07-04: parse/molecule no longer expects a dict
+- 2024-07-03: fixed accidentally using huge objects as keys in endpoint
+- 2024-07-03: fixed tring to json encode entire method objects instead of dumped version
+- 2024-07-03: fixed missing method_library param in server endpoint
+- 2024-07-03: wrong order of args in parse_method() func
+- 2024-07-01: job status also assuming a queue object is available
+- 2024-07-01: wrong type conversion for DB ID for arrays
+- 2024-07-01: Array destinations using wrong DB update func
+- 2024-07-01: Array destinations not working because missing args/kwargs in init
+- 2024-06-08: fixed install script not using v7 locations
+- 2024-05-23: Updates to ORCA memory allocation to try and address over assignment
+- 2024-10-23: re-added missing server files lost in rebase
+
+Documentation changes
+============================
+
+- 2026-04-28: fixed missing link to terminal walkthrough
+- 2026-04-28: fixed missing newline
+- 2026-02-11: reordered docs for easier readability
+- 2026-02-11: added documentation for Justus 2
+- 2026-01-19: removed empty pages
+- 2025-11-19: another attempt to fix github worklow for docs
+- 2025-11-19: fixed workflow not fetching tags
+- 2025-11-19: auto changelog now starts at v6
+- 2025-11-19: auto changelog no longer cuts off beginning of non-semantic commits
+- 2025-11-19: added changelog to docs (auto generated)
+- 2025-11-13: added documentation for logging on to Compute Canada
+- 2025-10-23: added pydata theme to workflow
+- 2025-10-23: initial documentation for managing downloads
+- 2025-10-08: added initial docs for viewing results
+- 2025-10-08: added tutorial for managing runnin calcs
+- 2025-10-08: added tutorial for submitting a calc in get started
+- 2025-10-07: started updating getting started guide
+- 2025-10-06: migrated docs to new layout
+- 2025-05-29: download link now automatically updates
+- 2025-05-29: updated copyright year to 2025
+- 2024-12-18: added initial photonic examples
+- 2024-12-13: swapped report multi examples
+- 2024-12-09: Increased download link version to 6.6.3 (need to atuomate this)
+- 2024-10-10: adde better documentation for image program input/output files
+- 2024-10-10: added initial documentation for the image command
+- 2024-10-09: expanded documentation for report settings
+- 2024-10-09: expanded documentation for report density files
+- 2024-10-08: WIP report documentation
+- 2024-10-08: added extension to generate documentation from configurables (WIP)
+- 2024-10-08: updated banner with aligned icon
+- 2024-10-08: updated favicon with new docs icon
+- 2024-10-08: updated favicon with non wonky variety
+- 2024-10-07: added favicon
+- 2024-10-07: fixed minor typo
+- 2024-10-04: added initial documentation for report program
+- 2024-10-04: fixed some typos
+- 2024-10-03: split program documentation and command line references
+- 2024-08-27: updated some links to 6.1.2
+- 2024-08-07: updated link to latest download
+- 2024-08-01: added monitor section to the quick start guide
+- 2024-08-01: added fix for tables not supporting word-wrap
+- 2024-08-01: wip updates to monitor walkthrough
+- 2024-07-31: wip adding calc monitoring section to getting started
+- 2024-07-17: added link to quick setup
+- 2024-07-17: expanded documentation for setup process
+- 2024-07-16: added quick-start guide to cover first calculation submission
+- 2024-07-16: Added new quick-start documentation
+- 2024-07-16: added link for full installation instructions
+- 2024-07-16: fixed using wrong headers for program docs
+- 2024-07-09: added reference for program options
+- 2024-07-09: added links for Program setup and minor tweaks
+- 2024-07-09: added documentation for post-processing options
+- 2024-07-09: minor updates to calc method
+- 2024-07-08: Added documentation for the structure options
+- 2024-07-08: Added documentation for scratch options
+- 2024-07-08: added COSX documentation
+- 2024-07-08: minor tweaks to method docs
+- 2024-06-17: minor fixes
+- 2024-06-15: minor changes
+- 2024-06-15: added section on RI
+- 2024-06-15: ammended examples for electron occupations
+- 2024-06-15: added documentation for electron occupation
+- 2024-06-15: added documentation for solvents
+- 2024-06-15: increased depth of method spec TOC
+- 2024-06-15: added link to destination memory
+- 2024-06-15: expanded excited states properties and added performance doc
+- 2024-06-15: added section on opt + freq jobs
+- 2024-06-15: fixed short underline
+- 2024-06-14: expanded docs for turbomole excited states
+- 2024-06-13: expanded properties doc to include freq, nmr, and initial es
+- 2024-06-13: minor typo fixes and ammendments
+- 2024-06-13: increase max depth of nav bar
+- 2024-06-12: expanded documentation for basis sets and some initial properties
+- 2024-06-12: fixed various minor typos
+- 2024-06-11: expanded docs for SCF options
+- 2024-06-11: added doc for scf method
+- 2024-06-11: added sphinx_design as a dependency
+- 2024-06-11: wip updates to SCF options
+- 2024-06-07: expanded bibliography with emp dispersion and CC2 references
+- 2024-06-07: fixed typo
+- 2024-06-07: commented out unused section
+- 2024-06-07: minor tweak to destination methods
+- 2024-06-07: added initial documentation for calculation methods
+- 2024-06-07: updates to destination documentation
+- 2024-06-06: initial work on method spec
+- 2024-06-06: minor fixes for sphinx
+- 2024-06-06: added documentation for setting up external programs etc
+- 2024-06-06: wip adding external programs doc
+- 2024-06-06: moved setup out of installation
+- 2024-06-06: added substitution for major digichem version
+
+Testing updates
+============================
+
+- 2025-07-02: atoms:alignment_duration is no longer compared in DB tests
+- 2025-12-08: added NMR test for PySCF
+- 2025-11-10: added test for database skipping and limiting
+- 2025-07-10: fixed using yaml.load instead of yaml.safe_load in tests
+- 2025-07-10: expanded tests for PySCF
+- 2025-07-10: added opt tests for PySCF
+- 2025-07-02: atoms:alignment_duration is no longer compared in DB tests
+- 2025-06-30: added initial tests for PySCF
+- 2025-06-30: removed old references to input files which are now included in the digichem-core repo
+- 2025-06-30: added check for correct digichem core version
+- 2025-05-09: fixed test_insert_and_fetch trying to compare insert_date
+- 2025-05-02: added test for inserting spectroscopy result into the DB
+- 2025-04-30: added tests for the all option
+- 2024-10-16: added skips for image program test
+- 2024-10-16: added PATH to git auto tests
+- 2024-10-16: fixed calling wrong program
+- 2024-10-10: added tests for image program
+- 2024-10-10: fixed report tests using local test data for some reason
+- 2024-10-02: fixed broken test for NMR images
+- 2024-10-02: fixed library test not referencing new unrestricted calcs
+- 2024-10-01: updated test_library to support now method manager
 
 Miscellaneous
 ============================
 
+- 2026-05-08: update last modified
+- 2026-05-08: bumped to 7.5.1
+- 2026-05-08: removed some more lingering references to silico
+- 2026-04-29: update last modified
+- 2026-04-29: bumped version to 7.5.0
+- 2026-02-26: added fixed version of libblas to depends
+- 2026-02-16: update last modified
+- 2026-02-16: fixed using wrong digichem-core version in workflows
+- 2026-02-16: bumped version to 7.4.4
+- 2026-02-11: added missing apt-get update
+- 2026-02-11: updated lingering copyright references to 2025
+- 2026-02-11: added missing apt-get update from workflows
+- 2026-02-03: bumped version to 7.4.3
+- 2026-02-03: bumped to 7.4.2
+- 2026-02-03: Bumped to 7.4.1
+- 2026-02-02: bumped last modified
+- 2026-02-02: set version to 7.4.0
+- 2026-02-02: bumped pre-release to 3
+- 2026-02-02: bumped pre-release to 2
+- 2026-02-02: added pypdf to environment.yml
+- 2026-02-02: bumped version to 7.4.0-pre.1
+- 2026-02-02: reverted back to 3.9 in github actions
+- 2026-02-02: added support for either importlib.resources or importlib_resources
+- 2026-02-02: expanded depends
+- 2026-02-02: replaced importlib_resources with importlib.resources
+- 2026-02-02: updated workflows to 3.12
+- 2026-01-29: renamed optimization to optimisation in CENSO
+- 2026-01-28: fixed a few typos
+- 2026-01-28: removed unused code
+- 2026-01-28: removed old code commets
+- 2026-01-27: moved solvation options into separate mixin
+- 2026-01-27: improved available mixin classes for new calculation types
+- 2026-01-28: bumped version to 7.3.4
+- 2026-01-28: update last modified
+- 2026-01-19: update last modified
+- 2026-01-19: updates dependencies to include sphinx
+- 2026-01-14: update last modified
+- 2026-01-14: bumped version to 7.3.3
+- 2026-01-05: update last modified
+- 2026-01-05: copyright to 2026
+- 2025-12-21: update last modified
+- 2025-12-21: modifications to build script to try and save file space
+- 2025-12-20: update last modified
+- 2025-12-20: bumped to 7.3.2
+- 2025-12-19: update last modified
+- 2025-12-18: update last modified
+- 2025-12-10: fixed typo
+- 2025-11-28: cleaned up debugging code
+- 2025-12-03: bumped to 7.3.0
+- 2025-12-11: update last modified
+- 2025-12-10: update last modified
+- 2025-12-10: bumped to 7.2.2
+- 2025-12-05: expanded depends
+- 2025-12-03: bumped to 7.2.1
+- 2025-11-19: update last modified
+- 2025-11-18: update last modified
+- 2025-11-17: bumped to v7.2.0
+- 2025-11-13: update last modified
+- 2025-11-13: bumped version to 7.1.0
+- 2025-11-04: update last modified
+- 2025-10-31: update last modified
+- 2025-10-30: bumped version to v7.0.2
+- 2025-10-23: update last modified
+- 2025-10-21: update last modified
+- 2025-10-21: bumped to v7.0.1
+- 2025-10-02: added cname back to docs workflow
+- 2025-10-02: removed conditional in docs workflow
+- 2025-10-02: update last modified
+- 2025-10-02: updates to doc workflow
+- 2025-10-01: update last modified
+- 2025-09-30: removed license date from freeze code
+- 2025-09-30: updated license terms to reflect new license keys
+- 2025-09-30: update last modified
+- 2025-09-30: first v7 release
+- 2025-09-25: bumped pre-release to 26
+- 2025-09-25: bumped pre-release to 25
+- 2025-09-23: added requests to depends
+- 2025-09-23: removed old 'license' code
+- 2025-09-22: bumped pre-release to 24
+- 2025-08-27: bumped to prerelease 23
+- 2025-08-27: updated license end date to 30-09-2025
+- 2025-08-26: bumped version to pre.22
+- 2025-08-20: set pre-release to 21
+- 2025-08-19: added more missing depends
+- 2025-08-19: added missing pyopenssl depends
+- 2025-08-19: removed some old imports
+- 2025-08-15: bumped pre-release to 15
+- 2025-08-07: cleaned up old code
+- 2025-08-05: removed unused job_database:id_length param
+- 2025-07-29: update last modified
+- 2025-07-29: bumped to pre14
+- 2025-07-29: bumped version to 6.9.3
+- 2025-07-10: added semver to environment.yml
+- 2025-07-10: updated github tests to use v7.x of digichem-core
+- 2025-07-10: update last modified
+- 2025-07-10: updated github tests to use git version of cclib in both push and pull tests
+- 2025-07-10: bumped version to 6.9.2
+- 2025-07-09: bumped version to 7.0.0-pre.12
+- 2025-07-09: automated tests are now also run against build branches
+- 2025-07-09: refactored server code into separate server class
+- 2025-07-08: bumped pre-release to 6.9.1
+- 2025-07-08: moved locate and find code to separate functions
+- 2025-06-30: bumped version to 6.9.0
+- 2025-06-30: tried to make github install work
+- 2025-06-30: added github version of cclib to github dependencies
+- 2025-06-30: added missing pyscf depends for github tests
+- 2025-06-30: bumped prerelease to 9
+- 2025-06-30: bumped pre-release to 8
+- 2025-06-30: reduced demo license duration to 2 months
+- 2025-06-30: bumped pre-release to 7
+- 2025-06-30: update last modified
+- 2025-06-30: added pyscf dependencies to freeze file
+- 2025-06-30: removed leftover print commands
+- 2025-06-30: updated dependencies to include pyscf
+- 2025-06-27: update last modified
+- 2025-06-26: bumped pre-release to 6
+- 2025-06-26: removed double space
+- 2025-06-26: set version to 7.0.0-pre.5
+- 2025-06-26: update last modified
+- 2025-06-26: automatic update checking is disabled by default for now
+- 2025-06-26: added minor comment in update.py
+- 2025-06-26: fixed indentation
+- 2024-09-11: added semver as dependency
+- 2025-06-09: update last modified
+- 2025-06-09: bumped to 6.8.3
+- 2025-06-03: update last modified
+- 2025-05-29: update last modified
+- 2025-05-29: debugging conda setup in workflow
+- 2025-05-29: debugging conda setup in workflow
+- 2025-05-29: added mako to build depends
+- 2025-05-29: adjusted upload location
+- 2025-05-29: trying different version
+- 2025-05-29: set sftp_only to true
+- 2025-05-29: added SFTP deploy to workflow
+- 2025-05-29: fixed typo
+- 2025-05-29: added sphinx-rtd-theme and sphinx_design to docs build depends
+- 2025-05-29: added sphinx-argparse to docs build depends
+- 2025-05-29: added sphinxcontrib-bibtex to depends for docs build
+- 2025-05-29: fixed not setting pythonpath correctly
+- 2025-05-29: added initial workflow to autobuild docs
+- 2025-05-28: update last modified
+- 2025-05-28: bumped version to 6.8.2
+- 2025-05-26: dev version is now 6.9.0-pre.1
+- 2025-05-26: version is now 6.8.1
+- 2025-05-26: update last modified
+- 2025-05-24: update last modified
+- 2025-05-23: bumped version to 6.8.0
+- 2025-05-23: bumped min digichem-core version to 6.10.0
+- 2025-05-23: update last modified
+- 2025-04-29: update last modified
+- 2025-04-29: bumped version to 6.7.1
+- 2025-04-29: increased min version of digichem-chore to 6.7.0
+- 2025-04-22: added pyscf and pyscf-dispersion to depends
+- 2024-06-18: wip: added image gen for pyscf
+- 2024-06-17: wip: reenabled reports for pyscf
+- 2024-06-10: wip: changes to fork_and_monitor to avoid trying to pickle large amounts of data
+- 2024-06-10: removed unused imports
+- 2024-06-10: bumped minor version
+- 2024-06-02: added better comments for pyscf code
+- 2024-06-02: fixed typo
+- 2025-04-18: bumped version to 6.7.0
+- 2025-04-01: update license copyright to 2025
+- 2025-04-18: update last modified
+- 2025-03-25: update last modified
+- 2025-03-25: refresh license
+- 2025-02-25: Removed uuid from server run jobs
+- 2025-01-06: update last modified
+- 2025-01-06: refreshed license
+- 2024-11-08: update last modified
+- 2024-11-05: updated dependencies for server
+- 2024-10-31: bumped version to 6.6.3
+- 2024-10-29: update last modified
+- 2024-10-28: bumped version to 6.6.2
+- 2024-10-25: update last modified
+- 2024-10-25: bumped core min-version
+- 2024-10-23: bumped version
+- 2024-10-17: update last modified
+- 2024-10-17: docs: minor updates to programs
+- 2024-10-17: docs: updated download information
+- 2024-10-16: docs: added info for status command
+- 2024-10-16: docs: fixed missing whitespace in report doc
+- 2024-10-16: docs: moved warning re. advanced queries
+- 2024-10-16: docs: added initial documentation for 'complex' queries
+- 2024-10-16: docs: moved db format and queries to end
+- 2024-10-16: docs: added documentation for simple db queries
+- 2024-10-16: docs: added documentation for delete --search option
+- 2024-10-16: docs: added documentation for database search, count, and delete commands
+- 2024-10-16: docs: fixed minor typos in database documentation
+- 2024-10-16: docs: added initial documentation for database command and insert and slice sub-commands
+- 2024-10-16: docs: split long line
+- 2024-10-15: docs: added description of merged and multiple calcs for image command
+- 2024-10-15: docs: added description of working directory for image command
+- 2024-10-15: docs: added description of image --list command
+- 2024-10-15: docs: expanded report program docs for output options
+- 2024-10-15: docs: fixed short titles
+- 2024-10-15: docs: expanded documentation for report program to include multiple reports
+- 2024-10-08: moved configurables extension to Configurables package
+- 2024-07-16: removed old introduction section ready for replacement
+- 2024-06-17: minor typo fixes and todos
+- 2024-10-16: update last modified
+- 2024-10-16: added bin directory
+- 2024-10-16: removed old code in db search command
+- 2024-10-14: removed unused test data dir
+- 2024-10-10: bumped version to 6.6.0
+- 2024-10-13: update last modified
+- 2024-10-10: removed old explicit build target check with general check
+- 2024-10-10: added Rocky-Linux-9 as build target
+- 2024-10-07: update last modified
+- 2024-10-07: bumped version to 6.5.0
+- 2024-10-03: update last modified
+- 2024-10-03: mim version of digichem-core is now 6.0.3
+- 2024-10-03: bumped v to 6.4.0
+- 2024-10-03: increased min version of configurables to 1.2.0
+- 2024-10-01: update last modified
+- 2024-09-30: fixed ordering of Usage and Documentation in README
+- 2024-09-30: minor updates to README
+- 2024-09-30: updated README
+- 2024-09-30: removed old pack_current script
+- 2024-09-30: updated changelog (although this might not be staying around for long
+- 2024-09-30: added project file
+- 2024-09-30: removed server files which aren't needed until v7
+- 2024-09-30: added LICENSE file (currently proprietary
+- 2024-09-27: removed old files
+- 2024-09-27: removed old logo folder
+- 2024-09-26: added future todo
+- 2024-09-25: update last modified
+- 2024-09-25: bumped version to 6.3.0.
 - 2024-09-19: update last modified
 - 2024-09-19: bumped version to 6.2.0
+- 2024-09-09: bumped pre-release to 4
 - 2024-09-09: update last modified
+- 2024-08-19: rearranged server imports
+- 2024-08-14: added future todo
+- 2024-07-08: added debugging code for library endpoint
+- 2024-07-03: Molecule parse endpoint can now guess file type based on file name
+- 2024-07-03: Added initial endpoint for loading molecules
+- 2024-07-01: bumped pre-release
+- 2024-05-18: renames /queue -> /jobs and /status -> /queues
+- 2024-05-16: Fixed trailing slash in queue endpoint
+- 2024-05-16: Removed path style variables from queue endpoint
+- 2024-05-06: Added todo:
+- 2024-04-22: Removed debugging pass statement
+- 2024-04-22: Used file space is now reported as part of server status info
+- 2024-04-22: Added run_dir config option for servers
+- 2024-04-22: Fixed incorrectly reusing pam auth object
+- 2024-04-18: Fixed missing return command in status_data
+- 2024-04-18: Fixed missing return command in status_data
+- 2024-04-18: Fixed missing comma in sinfo command
+- 2024-04-18: Fixed missing comma in sinfo command
+- 2024-04-18: Changed queue_id endpoint to job_id
+- 2024-04-18: Added timeline to job objects
+- 2024-04-18: Changed default for server queue endpoint from active to all
+- 2024-04-18: Added new status rest endpoint
+- 2024-04-18: Added new status rest endpoint
+- 2024-04-18: Added new get_sinfo() classmethod to SLURM for buffered access to sinfo
+- 2024-04-18: Added new get_sinfo() classmethod to SLURM for buffered access to sinfo
+- 2024-04-15: Added server endpoints for checking jobs
+- 2024-04-15: Added server endpoints for checking jobs
+- 2024-04-15: Minor updates to server program for digichem split
+- 2024-04-15: Fixed accidentally parsing newline from sbatch command
+- 2024-04-15: Fixed using wrong ID in SLURM squeue
+- 2024-04-15: Fixed not decoding output from squeue
+- 2024-04-15: Fixed wrong use of variable expansion in SLURM queue
+- 2024-04-15: Fixed incorrect reference to slurm_executable
+- 2024-04-15: Fixed not using tz aware datetime in SLURM
+- 2024-04-15: Added a validate_now option to method_from_dump()
+- 2024-04-15: Switched to faster formula_string in job queue program
+- 2024-04-15: Added support for unlimited job db size
+- 2024-04-15: Expanded help for db max_size
+- 2024-04-15: Added support for job database size limit
+- 2024-04-15: Performance Opt for parsing job records
+- 2024-04-11: Added job cancel command
+- 2024-04-11: Added cancel() method to local queue objects, and check for hostname
+- 2024-04-11: Minor refactor
+- 2024-04-11: Added a cancel() method to Jobs
+- 2024-04-11: Made queue_date a required arg for from_method()
+- 2024-04-11: Added smarter status detection for job records
+- 2024-04-11: Reduced verbosity on DB messages
+- 2024-04-11: Minor updates to job program
+- 2024-04-11: Added better support for monitoring job progress for SLURM and local methods
+- 2024-04-11: Updates to job program to better control printing of job queue
+- 2024-04-11: Added config options for id_length an max_size
+- 2024-04-10: Job records now use a mini UUID with configurable length
+- 2024-04-10: Database insert() functions can now pass kwargs
+- 2024-04-03: Added result ID to job program
+- 2024-04-03: safe_insert() now returns the ID of any inserted doc
+- 2024-04-03: The result ID is not inserted into the job DB
+- 2024-04-03: Added option to control whether a job is inserted into the DB
+- 2024-04-02: Added support for setting job status during calculation
+- 2024-04-02: Added support for setting job status during calculation
+- 2024-04-02: Fixed timezone issues in job records
+- 2024-04-01: Various fixes to job db mechansim
+- 2024-04-01: Fixed typos in setting job status
+- 2024-04-01: The job command now only returns the short status name
+- 2024-04-01: Fixed various problems with updating jobs based in ID
+- 2024-04-01: Added program.set_status() function
+- 2024-04-01: Job ID is now saved to each calculation object
+- 2024-04-01: Tweaks to job program
+- 2024-04-01: Fixed method_from_dump() not returning anything
+- 2024-04-01: Fixed dumping of input file in job db
+- 2024-04-01: Fixed molecule name being lost when inserted into job db
+- 2024-04-01: Fixed typo in Job.from_dump()
+- 2024-04-01: Changed 'id' to '_id' in Job constructor
+- 2024-03-29: Initial implementation of inserting job records with calc submission
+- 2024-03-29: Initial implementation of inserting job records with calc submission
+- 2024-03-27: WIP interface to squeue and friends
+- 2024-03-26: WIP job records
+- 2024-04-15: Added server endpoints for checking jobs
+- 2024-04-02: Added support for setting job status during calculation
+- 2024-03-26: WIP job records
+- 2024-03-21: Removed debug line
+- 2024-03-21: Added support for native mongo datetime
+- 2024-03-21: Fixed mongita not being able to create parents if its folder doesn't exist yet
+- 2024-03-21: Fixed inconsitent support for expand_path in databases
+- 2024-03-21: Added WIP job db submit
+- 2024-03-21: Fixed version not set to 7
+- 2024-03-21: Fixed version not set to 7
+- 2024-03-21: More WIP job db bits
+- 2024-03-19: WIP implementation of job DB
+- 2024-03-19: Move code for safe_insert() to relevant class
+- 2024-03-19: Added a default to the job DB
+- 2024-03-19: Reordered database to distinguish between result and job DBs
+- 2024-03-14: Added some help text to explain result and job DBs
+- 2024-03-14: Work on an initial spec for job DB records
+- 2024-03-14: Added some initial config files for working with job DBs
 
 v6.1.3
 ________________________________

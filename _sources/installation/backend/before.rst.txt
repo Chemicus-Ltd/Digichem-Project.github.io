@@ -24,4 +24,4 @@ of Digichem can still be useful for performing analysis and collation of results
 
 Installing Digichem locally follows the same process as installing to a computational cluster.
 
-For analysing results on your personal computer, also consider the `Digichem-core library <https://github.com/Digichem-Project/digichem-core>`_.
+For analysing results on your personal computer, also consider the `Digichem-library <https://github.com/Chemicus-Ltd/digichem-library>`_.

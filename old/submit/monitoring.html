@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Flags &#8212; Digichem 7.5.1 documentation</title>
+    <title>Flags &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -332,7 +332,7 @@
                   
   <section id="flags">
 <span id="file-flags"></span><h1>Flags<a class="headerlink" href="#flags" title="Link to this heading">#</a></h1>
-<p>Within each calculation directory, Silico manages a special folder with the name ‘Flags’.
+<p>Within each calculation directory, Digichem manages a special folder with the name ‘Flags’.
 This folder contains a number of empty text files where the name of each file conveys status about the calculation.
 These files are created and destroyed at key points in the calculation submission process, so the calculation can be monitored by observing which files are present (or absent) from
 the ‘Flags’ folder at any given moment.</p>
@@ -369,16 +369,16 @@ the ‘Flags’ folder at any given moment.</p>
 <td><p>The optimisation did not converge successfully. This flag is only used for optimisation calculations.</p></td>
 </tr>
 <tr class="row-even"><td><p>CLEANUP</p></td>
-<td><p>The calculation has finished (successfully or otherwise) and Silico is currently cleaning up (saving files etc).</p></td>
+<td><p>The calculation has finished (successfully or otherwise) and Digichem is currently cleaning up (saving files etc).</p></td>
 </tr>
 <tr class="row-odd"><td><p>ERROR</p></td>
 <td><p>The calculation has stopped because an error occurred.</p></td>
 </tr>
 <tr class="row-even"><td><p>POST</p></td>
-<td><p>The calculation has finished and Silico is currently performing post analysis (writing result and report files).</p></td>
+<td><p>The calculation has finished and Digichem is currently performing post analysis (writing result and report files).</p></td>
 </tr>
 <tr class="row-odd"><td><p>DONE</p></td>
-<td><p>All work (including post-analysis) has been completed; Silico will not make any changes after this flag. It is safe to move, download or delete the calculation folder.</p></td>
+<td><p>All work (including post-analysis) has been completed; Digichem will not make any changes after this flag. It is safe to move, download or delete the calculation folder.</p></td>
 </tr>
 </tbody>
 </table>

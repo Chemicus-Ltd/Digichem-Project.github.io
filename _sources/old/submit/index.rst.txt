@@ -8,7 +8,7 @@ Submitting Calculations
 	
     intro
     input
-    silico-submit
+    digichem-submit
     tutorial
     structure
     monitoring

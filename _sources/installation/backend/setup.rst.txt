@@ -323,7 +323,7 @@ An example Orca config file looks like this:
             - Orca Auto Characterisation
             - [Calculation Base, Orca]
     
-    # The name of the program this config is for. These are pre-built into silico.
+    # The name of the program this config is for. These are pre-built into digichem.
     meta:
         class_name: Orca
     

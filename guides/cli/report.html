@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Digichem Report &#8212; Digichem 7.5.1 documentation</title>
+    <title>Digichem Report &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -52,7 +52,7 @@
     <link rel="prev" title="Digichem Image" href="image.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -512,7 +512,7 @@ be reflected unless the images are regenerated.</p>
 </section>
 <section id="combined-calculations">
 <h2>Combined calculations<a class="headerlink" href="#combined-calculations" title="Link to this heading">#</a></h2>
-<p>Just like the <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">result</span></code> <a class="reference internal" href="result.html#digichem-result"><span class="std std-ref">command</span></a>, <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">report</span></code> can merge results from
+<p>Just like the <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">result</span></code> <a class="reference internal" href="result.html#digichem-result"><span class="std std-ref">command</span></a>, <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">report</span></code> can merge results from
 several different calculations into a single PDF.</p>
 <p>To generate a merged report, use the <code class="docutils literal notranslate"><span class="pre">-m</span></code> option to specify the location of the various log files. You should
 also specify an output location with the <code class="docutils literal notranslate"><span class="pre">-O</span></code> option (because Digichem can’t guess where to write automatically in
@@ -628,6 +628,8 @@ Possible options are:
 </dd>
 <dt>stacking<span class="classifier">int</span><span class="classifier">[10]</span></dt><dd><p>The number of image copies to composite together to avoid transparency artifacts</p>
 </dd>
+<dt>engine<span class="classifier">(cycles, eevee, workbench)</span><span class="classifier">[cycles]</span></dt><dd><p>The blender rendering engine to use</p>
+</dd>
 </dl>
 </dd>
 <dt>safe_cubes<span class="classifier">bool</span><span class="classifier">[False]</span></dt><dd><p>Whether to sanitize cubes so older software can parse them (VMD &lt; 1.9.2 etc)</p>
@@ -637,7 +639,7 @@ This is on by default for 3D rendered images because they are expensive (time-co
 </dd>
 <dt>auto_crop<span class="classifier">bool</span><span class="classifier">[True]</span></dt><dd><p>Whether to enable  automatic cropping of excess whitespace around the border of generated images.  If False, overall image rendering is likely to take less time, but molecules may only occupy a small portion of the true image.</p>
 </dd>
-<dt>resolution<span class="classifier">int</span><span class="classifier">[512]</span></dt><dd><p>The target resolution for rendered images. Higher values will increase image quality, at the cost of increased render time and file size.</p>
+<dt>resolution<span class="classifier">int</span><span class="classifier">[768]</span></dt><dd><p>The target resolution for rendered images. Higher values will increase image quality, at the cost of increased render time and file size.</p>
 </dd>
 <dt>orbital</dt><dd><p>Specific options for orbital density plots.</p>
 <dl class="simple">
@@ -713,7 +715,7 @@ Tiny, Small, Medium, Large, Huge or Default.</p>
 </dd>
 <dt>memory<span class="classifier">Turbomole_memory</span><span class="classifier">[1GB]</span></dt><dd><p>The amount of memory with which to run.</p>
 </dd>
-<dt>program<span class="classifier">method</span></dt><dd><p>A program definition from the internal library to run.</p>
+<dt>program</dt><dd><p>This option is deprecated, and does nothing</p>
 </dd>
 </dl>
 </dd>
@@ -723,7 +725,7 @@ Tiny, Small, Medium, Large, Huge or Default.</p>
 </dd>
 <dt>memory<span class="classifier">Memory</span><span class="classifier">[1GB]</span></dt><dd><p>The amount of memory with which to run.</p>
 </dd>
-<dt>program<span class="classifier">method</span></dt><dd><p>A program definition from the internal library to run.</p>
+<dt>program</dt><dd><p>This option is deprecated, and does nothing</p>
 </dd>
 <dt>scratch_path<span class="classifier">[/tmp/$USER]</span></dt><dd><p>Path to the top of the scratch directory.</p>
 </dd>
@@ -733,7 +735,7 @@ Tiny, Small, Medium, Large, Huge or Default.</p>
 <dl class="simple">
 <dt>memory<span class="classifier">Memory</span></dt><dd><p>The amount of memory with which to run. If left blank, no maximum will be specified.</p>
 </dd>
-<dt>program<span class="classifier">method</span></dt><dd><p>A program definition from the internal library to run.</p>
+<dt>program</dt><dd><p>This option is deprecated, and does nothing</p>
 </dd>
 </dl>
 </dd>

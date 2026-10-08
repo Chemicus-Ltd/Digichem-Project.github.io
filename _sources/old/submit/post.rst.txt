@@ -1,7 +1,7 @@
 Post Analysis
 =============
 
-Following the completion of a calculation, Silico will automatically perform various post analyses of the calculation results to present the data in a more readable format.
+Following the completion of a calculation, Digichem will automatically perform various post analyses of the calculation results to present the data in a more readable format.
 This includes the writing of a number of plain-text and comma-separated value (CSV) text files detailing the results of the calculation, as well as a portable-document format (PDF) report for easy reading and distribution of results.
 
 

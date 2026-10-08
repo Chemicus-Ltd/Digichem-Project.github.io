@@ -3,14 +3,14 @@
 Calculation Submission Tutorial
 ===============================
 
-Perhaps the most powerful aspect of Silico is its functionality for submitting and managing calculations.
-This tutorial acts as a walk-through for running through this process and is an excellent start for performing computations with Silico.
+Perhaps the most powerful aspect of Digichem is its functionality for submitting and managing calculations.
+This tutorial acts as a walk-through for running through this process and is an excellent start for performing computations with Digichem.
 
 
 Prepare Coordinate Files
 -------------------------------
 
-The first step in submitting a calculation is to prepare the coordinate files. These files represent the molecules upon which the calculation (or calculations) will be performed; one molecule per file. The file format used for these input coordinates is essentially irrelevant, so long as the format is supported by Silico, and different formats can be freely intermixed. See the :ref:`list of available formats <coordinate_formats>` and section on :ref:`coordinate files <coordinate_files>` for more information.
+The first step in submitting a calculation is to prepare the coordinate files. These files represent the molecules upon which the calculation (or calculations) will be performed; one molecule per file. The file format used for these input coordinates is essentially irrelevant, so long as the format is supported by Digichem, and different formats can be freely intermixed. See the :ref:`list of available formats <coordinate_formats>` and section on :ref:`coordinate files <coordinate_files>` for more information.
 
 The first step in the submission process is to write the systems that are to be studied to respective coordinate files. The choice of file format is essentially irrelevant, and different file formats can be freely intermixed. Once written, these coordinate files should be transfered to the machine on which the calculation is to be performed (most commonly a remote server or cluster) by whatever method is most convenient (File-Transfer Protocol (FTP), SSH File Transfer Protocol (SFTP) etc).
 
@@ -19,37 +19,37 @@ Connect To The Calculation Server
 ------------------------------------
 
 In most cases, computational chemistry programs are run on large, distributed server clusters.
-If this setup applies to you, at this point you should connect to the server cluster where Silico is installed (for example, by SSH, PuTTy or equivalent).
+If this setup applies to you, at this point you should connect to the server cluster where Digichem is installed (for example, by SSH, PuTTy or equivalent).
 
 
-Run Silico
+Run Digichem
 -------------
 
-Once the required coordinate files (and optionally method files) have been prepared, it is time to run Silico.
+Once the required coordinate files (and optionally method files) have been prepared, it is time to run Digichem.
 This can be done in either a non-interactive or interactive manner (see :ref:`Running Interactively`\ ); for the purposes of this tutorial the interactive interface will primarily be used.
-To begin, run the silico submit subprogram followed by a list of the coordinate files to submit. For example, to submit two files named 'Benzene.cdx' and 'Naphthalene.com', run:
+To begin, run the digichem submit subprogram followed by a list of the coordinate files to submit. For example, to submit two files named 'Benzene.cdx' and 'Naphthalene.com', run:
 
 .. code-block:: console
 
-	$ silico sub -I Benzene.cdx Naphthalene.com
+	$ digichem sub -I Benzene.cdx Naphthalene.com
 	
 At this point, an explicit charge and/or multiplicity can be set using the ``-C`` (or ``--charge``) and ``-M`` (or ``--multiplicity``) options. If given, these options will overwrite any charge or multiplicity given in the coordinate files, for all specified coordinate files. For example, to submit all calculations as a radical cation:
 
 .. code-block:: console
 
-	$ silico sub -I Benzene.cdx Naphthalene.com -C 1 -M 2
+	$ digichem sub -I Benzene.cdx Naphthalene.com -C 1 -M 2
 	
 If any of the file names contain whitespace, or other 'unusual' characters, remember to use quotation marks:
 
 .. code-block:: console
 
-	$ silico sub -I "Benz ene.cdx" Naphthalene.com
+	$ digichem sub -I "Benz ene.cdx" Naphthalene.com
 
 If any of the coordinate files are not in the current directory, the full path should be specified (including directories):
 
 .. code-block:: console
 
-	$ silico sub -I Aromatic/Benzene.cdx Aromatic/Naphthalene.com
+	$ digichem sub -I Aromatic/Benzene.cdx Aromatic/Naphthalene.com
 	
 .. note::
 	Alternatively, you can change the current directory using the ``cd`` command, for example ``cd Aromatic``.
@@ -61,19 +61,19 @@ In additional to individual coordinate files, the contents of entire directories
 
 .. code-block:: console
 
-	$ silico sub -I Aromatic/*
+	$ digichem sub -I Aromatic/*
 
 Finally, you may choose to not specify any input coordinates at this time, in which case they can be loaded later using the interactive interface (see :ref:`interactive coords`)
 
 .. code-block:: console
 
-	$ silico sub -I
+	$ digichem sub -I
 
 	
 The Interactive Interface
 ----------------------------
 
-Any of the above commands will run the silico submit subprogram in interactive mode, which will open a window that appears as follows:
+Any of the above commands will run the digichem submit subprogram in interactive mode, which will open a window that appears as follows:
 
 .. image:: /_static/submit_tutorial/submit_interface.png
 
@@ -184,7 +184,7 @@ Among other things, this allows a method to be selected by using its code alone 
 Method Queuing
 ++++++++++++++
 
-Silico allows multiple methods to be queued up to be performed one after another.
+Digichem allows multiple methods to be queued up to be performed one after another.
 This `in-series` calculation queuing works by taking the output geometry of the previous calculation and automatically submitting it to the next calculation.
 This is particularly useful for calculations that depend on a certain type of optimised geometry.
 For example, the calculation of excited states typically requires a prior optimisation of the geometry which has to be performed as a separate step.
@@ -205,4 +205,4 @@ Once all files have been processed, the 'Successfully submitted x file(s)' line 
 
 .. image:: /_static/submit_tutorial/submission.png
 
-Congratulations, the input coordinates have now been submitted and Silico can be exited (by using the 'esc' key), or further calculations can be queued.
+Congratulations, the input coordinates have now been submitted and Digichem can be exited (by using the 'esc' key), or further calculations can be queued.

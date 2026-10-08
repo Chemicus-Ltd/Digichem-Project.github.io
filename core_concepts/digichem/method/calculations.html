@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calculations &#8212; Digichem 7.5.1 documentation</title>
+    <title>Calculations &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -700,7 +700,7 @@ Turbomole</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Digichem does not currently support deactivating SCF damping in Turbomole. If this feature would be useful
-for you, please consider <a class="reference external" href="https://github.com/Digichem-Project/build-boy/issues">letting us know</a>.</p>
+for you, please consider <a class="reference external" href="https://github.com/Chemicus-Ltd/build-boy/issues">letting us know</a>.</p>
 </div>
 <p>In Turbomole, SCF damping is enabled by default and cannot be turned off. The damping procedure uses a ‘Dynamic’
 scheme, in which progressively less damping is applied as the SCF approaches convergence. The starting mixing
@@ -916,7 +916,7 @@ with the <code class="docutils literal notranslate"><span class="pre">-</span></
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">basis_set:</span> <span class="pre">exchange:</span></code> option is currently only supported for Gaussian. If supporting this feature
-in another calculation engine would be useful for you, please consider <a class="reference external" href="https://github.com/Digichem-Project/build-boy/issues">letting us know</a></p>
+in another calculation engine would be useful for you, please consider <a class="reference external" href="https://github.com/Chemicus-Ltd/build-boy/issues">letting us know</a></p>
 </div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">calculation</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">basis_set</span><span class="p">:</span>
@@ -1055,7 +1055,7 @@ simultaneously.</p>
 <p class="admonition-title">Important</p>
 <p>NMR calculations are currently only supported for Orca. If supporting this feature
 in another calculation engine would be useful for you, please consider
-<a class="reference external" href="https://github.com/Digichem-Project/build-boy/issues">letting us know</a>.</p>
+<a class="reference external" href="https://github.com/Chemicus-Ltd/build-boy/issues">letting us know</a>.</p>
 </div>
 <p>Settings for controlling an NMR calculation are set in the <code class="docutils literal notranslate"><span class="pre">properties:</span> <span class="pre">nmr:</span></code> block. Chemical shifts
 can be calculated with the <code class="docutils literal notranslate"><span class="pre">properties:</span> <span class="pre">nmr:</span> <span class="pre">calc:</span></code> and <code class="docutils literal notranslate"><span class="pre">properties:</span> <span class="pre">nmr:</span> <span class="pre">nuclei:</span></code> options:</p>
@@ -1387,20 +1387,6 @@ calculation should only use ~ <code class="docutils literal notranslate"><span c
 calculation is expected to use. In most cases, this is strongly not recommended and will likely lead to the calculation
 being cancelled by the scheduler when it exceeds its memory allocation.</p>
 </div>
-<section id="polling-frequency">
-<h3>Polling frequency<a class="headerlink" href="#polling-frequency" title="Link to this heading">#</a></h3>
-<p>Digichem automatically monitors the resource usage (CPU load, memory usage, free file space <em>etc.</em>) of the calculation
-as it progresses. The frequency with which Digichem logs this data can be controlled with the <code class="docutils literal notranslate"><span class="pre">performance:</span> <span class="pre">poll_interval:</span></code>
-option:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">calculation</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">performance</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">poll_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span><span class="w">  </span><span class="c1"># In seconds (every 1 min, the default).</span>
-</pre></div>
-</div>
-<p>A shorter <code class="docutils literal notranslate"><span class="pre">poll_interval</span></code> results in more accurate logging, but will consume more file space. Very short polling intervals (&lt; 1 s)
-may place noticeable load on the CPU and/or filesystem, and are likely to negatively impact the performance of the calculation itself.
-The default interval of <code class="docutils literal notranslate"><span class="pre">60</span></code> s is normally sufficient.</p>
-</section>
 </section>
 <section id="implicit-solvation">
 <h2>Implicit solvation<a class="headerlink" href="#implicit-solvation" title="Link to this heading">#</a></h2>
@@ -2433,7 +2419,7 @@ excitation, while in equilibrium solvation it does.</p>
 <p class="admonition-title">Note</p>
 <p>Equilibrium solvation is currently only supported for Gaussian.  If supporting this feature
 in another calculation engine would be useful for you, please consider
-<a class="reference external" href="https://github.com/Digichem-Project/build-boy/issues">letting us know</a>.</p>
+<a class="reference external" href="https://github.com/Chemicus-Ltd/build-boy/issues">letting us know</a>.</p>
 </div>
 </section>
 </section>
@@ -2694,14 +2680,6 @@ Likewise, the main Digichem output file (in .sir format) can be disabled by sett
 </div>
 <p>This option may be useful to speed-up post-processing, as the image rendering included as part of the report
 generation process can be slow.</p>
-<p>Finally, the storing of the completed calculation results to any configured databases can be disabled by setting
-<code class="docutils literal notranslate"><span class="pre">store_in_db:</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">calculation</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">post_process</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">store_in_db</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">False</span><span class="w">    </span><span class="c1"># Don&#39;t save in any databases.</span>
-</pre></div>
-</div>
-<p>This option can be useful when running test calculations, to avid polluting the database with unnecessary results.</p>
 </section>
 </section>
 
@@ -2755,10 +2733,7 @@ generation process can be slow.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#excited-state-geometries">Excited state geometries</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polling-frequency">Polling frequency</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-solvation">Implicit solvation</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Excited states</a></li>
 </ul>

@@ -416,7 +416,7 @@ Specific options for the damping procedure depend on the underlying computationa
 
       .. note::
         Digichem does not currently support deactivating SCF damping in Turbomole. If this feature would be useful
-        for you, please consider `letting us know <https://github.com/Digichem-Project/build-boy/issues>`__.
+        for you, please consider `letting us know <https://github.com/Chemicus-Ltd/build-boy/issues>`__.
 
       In Turbomole, SCF damping is enabled by default and cannot be turned off. The damping procedure uses a 'Dynamic'
       scheme, in which progressively less damping is applied as the SCF approaches convergence. The starting mixing
@@ -654,7 +654,7 @@ with the ``-`` (dash) character:
 
 .. note::
   The ``basis_set: exchange:`` option is currently only supported for Gaussian. If supporting this feature
-  in another calculation engine would be useful for you, please consider `letting us know <https://github.com/Digichem-Project/build-boy/issues>`__
+  in another calculation engine would be useful for you, please consider `letting us know <https://github.com/Chemicus-Ltd/build-boy/issues>`__
 
 .. code-block:: yaml
    
@@ -820,7 +820,7 @@ Nuclear magnetic resonance
 .. important::
   NMR calculations are currently only supported for Orca. If supporting this feature
   in another calculation engine would be useful for you, please consider
-  `letting us know <https://github.com/Digichem-Project/build-boy/issues>`__.
+  `letting us know <https://github.com/Chemicus-Ltd/build-boy/issues>`__.
 
 Settings for controlling an NMR calculation are set in the ``properties: nmr:`` block. Chemical shifts
 can be calculated with the ``properties: nmr: calc:`` and ``properties: nmr: nuclei:`` options:
@@ -1192,23 +1192,6 @@ calculation should only use ~ ``40 GB`` maximum. Because ``16`` CPUs have been r
   calculation is expected to use. In most cases, this is strongly not recommended and will likely lead to the calculation
   being cancelled by the scheduler when it exceeds its memory allocation.
 
-Polling frequency
-~~~~~~~~~~~~~~~~~
-
-Digichem automatically monitors the resource usage (CPU load, memory usage, free file space *etc.*) of the calculation
-as it progresses. The frequency with which Digichem logs this data can be controlled with the ``performance: poll_interval:``
-option:
-
-.. code-block:: yaml
-   
-  calculation:
-    performance:
-      poll_interval: 60  # In seconds (every 1 min, the default).
-
-A shorter ``poll_interval`` results in more accurate logging, but will consume more file space. Very short polling intervals (< 1 s)
-may place noticeable load on the CPU and/or filesystem, and are likely to negatively impact the performance of the calculation itself.
-The default interval of ``60`` s is normally sufficient.
-
 Implicit solvation
 ------------------
 
@@ -1323,7 +1306,7 @@ Equilibrium solvation is normally preferred when modelling 'slow' effect, such a
 .. note::
   Equilibrium solvation is currently only supported for Gaussian.  If supporting this feature
   in another calculation engine would be useful for you, please consider
-  `letting us know <https://github.com/Digichem-Project/build-boy/issues>`__.
+  `letting us know <https://github.com/Chemicus-Ltd/build-boy/issues>`__.
 
 Symmetry
 --------
@@ -1626,14 +1609,3 @@ The PDF report file (and associated images) can be disabled by setting ``write_r
 
 This option may be useful to speed-up post-processing, as the image rendering included as part of the report
 generation process can be slow.
-
-Finally, the storing of the completed calculation results to any configured databases can be disabled by setting
-``store_in_db:`` to ``False``:
-
-.. code-block:: yaml
-   
-  calculation:
-    post_process:
-      store_in_db: False    # Don't save in any databases.
-
-This option can be useful when running test calculations, to avid polluting the database with unnecessary results.

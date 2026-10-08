@@ -30,7 +30,7 @@ Copy and paste the following command to download the latest version of Digichem:
 
 .. code-block:: console
     
-    $ wget https://github.com/Digichem-Project/build-boy/releases/download/|version|-CentOS-Stream-8/digichem.|version|.CentOS-Stream-8-blender.tar.gz -O digichem.tar.gz
+    $ wget https://github.com/Chemicus-Ltd/build-boy/releases/download/|version|-CentOS-Stream-8/digichem.|version|.CentOS-Stream-8-blender.tar.gz -O digichem.tar.gz
 
 After pressing 'enter', the download will print a lot of information to the terminal. At the bottom there will be a progress bar to
 track the download:

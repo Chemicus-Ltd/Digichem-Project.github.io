@@ -7,7 +7,7 @@ We provide specific installation instructions for some computational cluster pro
 to your cluster using common configuration options. Please see the available guides below:
 
 .. note::
-    Would you like to have instructions for your cluster made available here? Please let us know `here <https://github.com/Digichem-Project/build-boy/issues>`_.
+    Would you like to have instructions for your cluster made available here? Please let us know `here <https://github.com/Chemicus-Ltd/build-boy/issues>`_.
 
 .. toctree::
    :maxdepth: 1

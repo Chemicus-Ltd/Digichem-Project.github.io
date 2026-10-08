@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>digichem result &#8212; Digichem 7.5.1 documentation</title>
+    <title>digichem result &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -336,7 +336,8 @@
                        <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">OFF</span><span class="p">}]</span>
                        <span class="p">[</span><span class="o">-</span><span class="n">S</span> <span class="p">[</span><span class="n">SETTING</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">config_files</span> <span class="p">[</span><span class="n">CONFIG_FILES</span> <span class="o">...</span><span class="p">]]</span>
                        <span class="p">[</span><span class="o">-</span><span class="n">C</span> <span class="p">[</span><span class="n">CALC</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span> <span class="p">[</span><span class="n">MERGE</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">N</span> <span class="p">[</span><span class="n">NUM_CPU</span><span class="p">]]</span>
-                       <span class="p">[</span><span class="o">--</span><span class="nb">format</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">log</span><span class="p">,</span><span class="n">yaml</span><span class="p">,</span><span class="n">json</span><span class="p">}]</span> <span class="p">[</span><span class="o">-</span><span class="n">i</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">n</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">F</span> <span class="n">FLOAT</span><span class="p">]</span>
+                       <span class="p">[</span><span class="o">--</span><span class="nb">format</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">log</span><span class="p">,</span><span class="n">yaml</span><span class="p">,</span><span class="n">json</span><span class="p">}]</span>
+                       <span class="p">[</span><span class="o">--</span><span class="n">alignment</span> <span class="p">[</span><span class="n">ALIGNMENT</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">i</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">n</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">F</span> <span class="n">FLOAT</span><span class="p">]</span>
                        <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">y</span> <span class="o">|</span> <span class="o">-</span><span class="n">j</span> <span class="o">|</span> <span class="o">-</span><span class="n">c</span> <span class="o">|</span> <span class="o">-</span><span class="n">t</span> <span class="o">|</span> <span class="o">-</span><span class="n">d</span> <span class="o">|</span> <span class="o">-</span><span class="n">a</span> <span class="o">|</span> <span class="o">-</span><span class="n">s</span><span class="p">]</span>
                        <span class="p">[</span><span class="o">-</span><span class="n">f</span> <span class="p">[</span><span class="n">FILTERS</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">O</span> <span class="n">OUTPUT</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">A</span><span class="p">]</span>
                        <span class="p">[</span><span class="n">log_files</span> <span class="o">...</span><span class="p">]</span>
@@ -371,6 +372,10 @@
 <p>the format of the log files to parse, the default is to intelligently guess for each file</p>
 <p>Default: “auto”</p>
 </dd>
+<dt><kbd>--alignment, --ornt</kbd></dt>
+<dd><p>orientation/alignment method</p>
+<p>Default: []</p>
+</dd>
 <dt><kbd>-i, --ignore</kbd></dt>
 <dd><p>ignore missing properties rather than stopping</p>
 <p>Default: False</p>
@@ -403,7 +408,7 @@
 </section>
 <section id="general-options">
 <h2>General Options<a class="headerlink" href="#general-options" title="Link to this heading">#</a></h2>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -421,7 +426,7 @@
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>

@@ -168,7 +168,7 @@ You can also choose to re-render only a select number of images with the  ``digi
 Combined calculations
 ---------------------
 
-Just like the ``silico result`` :ref:`command<digichem_result>`, ``digichem report`` can merge results from 
+Just like the ``digichem result`` :ref:`command<digichem_result>`, ``digichem report`` can merge results from 
 several different calculations into a single PDF.
 
 To generate a merged report, use the ``-m`` option to specify the location of the various log files. You should
@@ -264,35 +264,35 @@ The full list of available report options is provided below.
 Render options
 ______________
 
-.. configurable:: silico.config Silico_options:render
+.. configurable:: digichem.config Digichem_options:render
 
 Report options
 ______________
 
-.. configurable:: silico.config Silico_options:report
+.. configurable:: digichem.config Digichem_options:report
 
 ----
 
-.. configurable:: silico.config Silico_options:skeletal_image
+.. configurable:: digichem.config Digichem_options:skeletal_image
 
 Graph related options
 _____________________
 
-.. configurable:: silico.config Silico_options:excited_states_diagram
+.. configurable:: digichem.config Digichem_options:excited_states_diagram
 
 ----
 
-.. configurable:: silico.config Silico_options:orbital_diagram
+.. configurable:: digichem.config Digichem_options:orbital_diagram
 
 Simulated spectra related options
 _________________________________
 
-.. configurable:: silico.config Silico_options:absorption_spectrum
+.. configurable:: digichem.config Digichem_options:absorption_spectrum
 
 ----
 
-.. configurable:: silico.config Silico_options:emission_spectrum
+.. configurable:: digichem.config Digichem_options:emission_spectrum
 
 ----
 
-.. configurable:: silico.config Silico_options:IR_spectrum
+.. configurable:: digichem.config Digichem_options:IR_spectrum

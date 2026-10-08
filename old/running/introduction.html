@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Silico Basics &#8212; Digichem 7.5.1 documentation</title>
+    <title>Digichem Basics &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -306,7 +306,7 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Silico Basics</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Digichem Basics</span></li>
   </ul>
 </nav>
 </div>
@@ -323,14 +323,14 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="silico-basics">
-<h1>Silico Basics<a class="headerlink" href="#silico-basics" title="Link to this heading">#</a></h1>
+  <section id="digichem-basics">
+<h1>Digichem Basics<a class="headerlink" href="#digichem-basics" title="Link to this heading">#</a></h1>
 <section id="the-subprograms">
 <h2>The Subprograms<a class="headerlink" href="#the-subprograms" title="Link to this heading">#</a></h2>
-<p>The various functionality of Silico is split into a number of subprograms. These can be accessed
-by specifying the name of the desired subprogram after the silico command. For example, to use
+<p>The various functionality of Digichem is split into a number of subprograms. These can be accessed
+by specifying the name of the desired subprogram after the digichem command. For example, to use
 the submit program:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>submit
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>submit
 </pre></div>
 </div>
 <p>Each subprogram also has a 3-letter and 1-letter short code by which it can be accessed.
@@ -338,11 +338,11 @@ There is no functional difference between using the short codes or the full name
 encouraged to use whichever style they prefer. For the purposes of this document, all examples
 will use the 3-letter short code (unless otherwise stated). As example, the submit program can also
 be accessed by any of the following commands:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub
 </pre></div>
 </div>
 <p>or:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>s
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>s
 </pre></div>
 </div>
 <p>A list of the available subprograms is given below:</p>
@@ -389,31 +389,31 @@ be accessed by any of the following commands:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interactive</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">I</span></code></p></td>
-<td><p>Run Silico interactively</p></td>
+<td><p>Run Digichem interactively</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>All silico commands, inlcuding the short codes, are cAsE sEnSiTiVe.
+<p>All digichem commands, inlcuding the short codes, are cAsE sEnSiTiVe.
 In particular, all full command names as well as the 3-letter short codes should always be in lower case,
 but certain 1-letter short codes can refer to two different programs depending on capitalization,
-such as <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">r</span></code> (short for <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">report</span></code>) and <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">R</span></code> (short for <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">result</span></code>).</p>
+such as <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">r</span></code> (short for <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">report</span></code>) and <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">R</span></code> (short for <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">result</span></code>).</p>
 </div>
 </section>
 <section id="running-interactively">
 <span id="id1"></span><h2>Running Interactively<a class="headerlink" href="#running-interactively" title="Link to this heading">#</a></h2>
-<p>Most of the Silico subprograms (with the notable exception of <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">status</span></code>) have both a non-interactive text/console interface as well as an interactive interface powered by the urwid library. Both interfaces are accessed entirely through the console and thus neither requires a running graphical user interface (GUI) (such as X-Server) to function. This makes accessing a remote installation of silico trivial, for example <em>via</em> the Secure Shell Protocol (SSH) or similar setup. By default, each subprogram will run in the non-interactive mode. This is generally faster and more convenient for experienced users, as well as being  easily incorporated into custom scripts or programs. However, many users, particularly those who are not accustomed or comfortable with computing in a GUI-free environment, will find the interactive interface easier to use and generally more forgiving.</p>
+<p>Most of the Digichem subprograms (with the notable exception of <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">status</span></code>) have both a non-interactive text/console interface as well as an interactive interface powered by the urwid library. Both interfaces are accessed entirely through the console and thus neither requires a running graphical user interface (GUI) (such as X-Server) to function. This makes accessing a remote installation of digichem trivial, for example <em>via</em> the Secure Shell Protocol (SSH) or similar setup. By default, each subprogram will run in the non-interactive mode. This is generally faster and more convenient for experienced users, as well as being  easily incorporated into custom scripts or programs. However, many users, particularly those who are not accustomed or comfortable with computing in a GUI-free environment, will find the interactive interface easier to use and generally more forgiving.</p>
 <p>To use the interactive interface for a subprogram, specify the <code class="docutils literal notranslate"><span class="pre">-I</span></code> (or <code class="docutils literal notranslate"><span class="pre">--interactive</span></code>) option after the subprogram name. For example, to use the submit subprogram in an interactive fashion:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>As with all aspects of using silico, there is no difference between specifying the 3-letter short code, 1-letter short code or full command name when specifying the <code class="docutils literal notranslate"><span class="pre">-I</span></code> option.</p>
+<p>As with all aspects of using digichem, there is no difference between specifying the 3-letter short code, 1-letter short code or full command name when specifying the <code class="docutils literal notranslate"><span class="pre">-I</span></code> option.</p>
 </div>
-<p>In addition, the <code class="docutils literal notranslate"><span class="pre">silico</span> <span class="pre">interactive</span></code> command can be used to launch Silico interactively without specifying a subprogram. This will open the Silico main menu from which all aspects of the program can be accessed interactively.</p>
+<p>In addition, the <code class="docutils literal notranslate"><span class="pre">digichem</span> <span class="pre">interactive</span></code> command can be used to launch Digichem interactively without specifying a subprogram. This will open the Digichem main menu from which all aspects of the program can be accessed interactively.</p>
 </section>
 </section>
 

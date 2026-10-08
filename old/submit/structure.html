@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calculation Folder Structure &#8212; Digichem 7.5.1 documentation</title>
+    <title>Calculation Folder Structure &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -332,14 +332,14 @@
                   
   <section id="calculation-folder-structure">
 <span id="submit-folder-structure"></span><h1>Calculation Folder Structure<a class="headerlink" href="#calculation-folder-structure" title="Link to this heading">#</a></h1>
-<p>Silico will create a series of folders for each coordinate file and each method submitted.
+<p>Digichem will create a series of folders for each coordinate file and each method submitted.
 In each case, the topmost folder that is created will be named after the coordinate file, one directory per file.
 Within this <cite>molecule directory</cite>, a separate folder will then be created for each calculation performed.
 The name of this <cite>calculation directory</cite> will be taken from the method that was used to submit it.
 If the same coordinate file is submitted to the same method more than once, a number will be appended to the calculation directory to ensure each calculation is performed in a unique directory.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The name of the ‘molecule’ directory is simply taken from the name of each coordinate file; Silico does not try to automatically name structures.</p>
+<p>The name of the ‘molecule’ directory is simply taken from the name of each coordinate file; Digichem does not try to automatically name structures.</p>
 </div>
 <p>Within each calculation directory, a number of sub folders will be created. They are as follows:</p>
 <section id="input">
@@ -357,13 +357,13 @@ If a non-native coordinate format was originally used in the submission (ChemDra
 <p>Contains output files written by the calculation program, and only those files (or derivatives thereof).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For Guassian calculations, Silico will automatically convert .chk files to .fchk (before deleting the original .chk) in order to save file space.
+<p>For Guassian calculations, Digichem will automatically convert .chk files to .fchk (before deleting the original .chk) in order to save file space.
 Occasionally, the original .chk file is required for post-analysis, in which case this option can be disabled.</p>
 </div>
 </section>
 <section id="logs">
 <h2>Logs<a class="headerlink" href="#logs" title="Link to this heading">#</a></h2>
-<p>Contains log files written by Silico (in plain text).</p>
+<p>Contains log files written by Digichem (in plain text).</p>
 </section>
 <section id="flags">
 <h2>Flags<a class="headerlink" href="#flags" title="Link to this heading">#</a></h2>
@@ -372,7 +372,7 @@ See the section on <a class="reference internal" href="monitoring.html#file-flag
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
-<p>Contains text result files that are automatically written by Silico during <a class="reference internal" href="post.html#result-files"><span class="std std-ref">post analysis</span></a>. This folder will only be created once the calculation has been completed.</p>
+<p>Contains text result files that are automatically written by Digichem during <a class="reference internal" href="post.html#result-files"><span class="std std-ref">post analysis</span></a>. This folder will only be created once the calculation has been completed.</p>
 </section>
 <section id="report">
 <h2>Report<a class="headerlink" href="#report" title="Link to this heading">#</a></h2>

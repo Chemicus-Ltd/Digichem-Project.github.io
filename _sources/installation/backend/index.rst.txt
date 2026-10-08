@@ -13,7 +13,7 @@ This section of the documentation covers how to install the Digichem backend.
    
 
 .. note::
-   This installation only covers the main Digichem program. If you are looking to (also) install the open-source Digichem-core library, please see the separate documentation `here <https://github.com/Digichem-Project/digichem-core>`_.
+   This installation only covers the main Digichem program. If you are looking to (also) install the open-source Digichem-library, please see the separate documentation `here <https://github.com/Chemicus-Ltd/digichem-library>`_.
 
 Dependencies
 ____________
@@ -31,7 +31,7 @@ _______________________________
 
 Installing Digichem is easy:
 
- #. Download the latest version of Digichem from the `automated build server <https://github.com/Digichem-Project/build-boy>`_
+ #. Download the latest version of Digichem from the `automated build server <https://github.com/Chemicus-Ltd/build-boy>`_
  #. Upload the archive to your computational cluster
  #. Unzip the archive with ``tar -xzf digichem.*.tar.gz``
  #. Run the install script with ``digichem/_internal/install.sh``
@@ -57,4 +57,4 @@ For a more detailed walkthrough of the installation process, including options t
 Help!
 _____________________
 
-Something went wrong? Let us know at `Build-boy <https://github.com/Digichem-Project/build-boy>`_ and we'll do our best to assist you.
+Something went wrong? Let us know at `Build-boy <https://github.com/Chemicus-Ltd/build-boy>`_ and we'll do our best to assist you.

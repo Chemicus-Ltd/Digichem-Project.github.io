@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calculation Submission Tutorial &#8212; Digichem 7.5.1 documentation</title>
+    <title>Calculation Submission Tutorial &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -332,36 +332,36 @@
                   
   <section id="calculation-submission-tutorial">
 <span id="submit-tutorial"></span><h1>Calculation Submission Tutorial<a class="headerlink" href="#calculation-submission-tutorial" title="Link to this heading">#</a></h1>
-<p>Perhaps the most powerful aspect of Silico is its functionality for submitting and managing calculations.
-This tutorial acts as a walk-through for running through this process and is an excellent start for performing computations with Silico.</p>
+<p>Perhaps the most powerful aspect of Digichem is its functionality for submitting and managing calculations.
+This tutorial acts as a walk-through for running through this process and is an excellent start for performing computations with Digichem.</p>
 <section id="prepare-coordinate-files">
 <h2>Prepare Coordinate Files<a class="headerlink" href="#prepare-coordinate-files" title="Link to this heading">#</a></h2>
-<p>The first step in submitting a calculation is to prepare the coordinate files. These files represent the molecules upon which the calculation (or calculations) will be performed; one molecule per file. The file format used for these input coordinates is essentially irrelevant, so long as the format is supported by Silico, and different formats can be freely intermixed. See the <a class="reference internal" href="input.html#coordinate-formats"><span class="std std-ref">list of available formats</span></a> and section on <a class="reference internal" href="input.html#coordinate-files"><span class="std std-ref">coordinate files</span></a> for more information.</p>
+<p>The first step in submitting a calculation is to prepare the coordinate files. These files represent the molecules upon which the calculation (or calculations) will be performed; one molecule per file. The file format used for these input coordinates is essentially irrelevant, so long as the format is supported by Digichem, and different formats can be freely intermixed. See the <a class="reference internal" href="input.html#coordinate-formats"><span class="std std-ref">list of available formats</span></a> and section on <a class="reference internal" href="input.html#coordinate-files"><span class="std std-ref">coordinate files</span></a> for more information.</p>
 <p>The first step in the submission process is to write the systems that are to be studied to respective coordinate files. The choice of file format is essentially irrelevant, and different file formats can be freely intermixed. Once written, these coordinate files should be transfered to the machine on which the calculation is to be performed (most commonly a remote server or cluster) by whatever method is most convenient (File-Transfer Protocol (FTP), SSH File Transfer Protocol (SFTP) etc).</p>
 </section>
 <section id="connect-to-the-calculation-server">
 <h2>Connect To The Calculation Server<a class="headerlink" href="#connect-to-the-calculation-server" title="Link to this heading">#</a></h2>
 <p>In most cases, computational chemistry programs are run on large, distributed server clusters.
-If this setup applies to you, at this point you should connect to the server cluster where Silico is installed (for example, by SSH, PuTTy or equivalent).</p>
+If this setup applies to you, at this point you should connect to the server cluster where Digichem is installed (for example, by SSH, PuTTy or equivalent).</p>
 </section>
-<section id="run-silico">
-<h2>Run Silico<a class="headerlink" href="#run-silico" title="Link to this heading">#</a></h2>
-<p>Once the required coordinate files (and optionally method files) have been prepared, it is time to run Silico.
+<section id="run-digichem">
+<h2>Run Digichem<a class="headerlink" href="#run-digichem" title="Link to this heading">#</a></h2>
+<p>Once the required coordinate files (and optionally method files) have been prepared, it is time to run Digichem.
 This can be done in either a non-interactive or interactive manner (see <a class="reference internal" href="../running/introduction.html#running-interactively"><span class="std std-ref">Running Interactively</span></a>); for the purposes of this tutorial the interactive interface will primarily be used.
-To begin, run the silico submit subprogram followed by a list of the coordinate files to submit. For example, to submit two files named ‘Benzene.cdx’ and ‘Naphthalene.com’, run:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Benzene.cdx<span class="w"> </span>Naphthalene.com
+To begin, run the digichem submit subprogram followed by a list of the coordinate files to submit. For example, to submit two files named ‘Benzene.cdx’ and ‘Naphthalene.com’, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Benzene.cdx<span class="w"> </span>Naphthalene.com
 </pre></div>
 </div>
 <p>At this point, an explicit charge and/or multiplicity can be set using the <code class="docutils literal notranslate"><span class="pre">-C</span></code> (or <code class="docutils literal notranslate"><span class="pre">--charge</span></code>) and <code class="docutils literal notranslate"><span class="pre">-M</span></code> (or <code class="docutils literal notranslate"><span class="pre">--multiplicity</span></code>) options. If given, these options will overwrite any charge or multiplicity given in the coordinate files, for all specified coordinate files. For example, to submit all calculations as a radical cation:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Benzene.cdx<span class="w"> </span>Naphthalene.com<span class="w"> </span>-C<span class="w"> </span><span class="m">1</span><span class="w"> </span>-M<span class="w"> </span><span class="m">2</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Benzene.cdx<span class="w"> </span>Naphthalene.com<span class="w"> </span>-C<span class="w"> </span><span class="m">1</span><span class="w"> </span>-M<span class="w"> </span><span class="m">2</span>
 </pre></div>
 </div>
 <p>If any of the file names contain whitespace, or other ‘unusual’ characters, remember to use quotation marks:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span><span class="s2">&quot;Benz ene.cdx&quot;</span><span class="w"> </span>Naphthalene.com
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span><span class="s2">&quot;Benz ene.cdx&quot;</span><span class="w"> </span>Naphthalene.com
 </pre></div>
 </div>
 <p>If any of the coordinate files are not in the current directory, the full path should be specified (including directories):</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Aromatic/Benzene.cdx<span class="w"> </span>Aromatic/Naphthalene.com
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Aromatic/Benzene.cdx<span class="w"> </span>Aromatic/Naphthalene.com
 </pre></div>
 </div>
 <div class="admonition note">
@@ -373,17 +373,17 @@ To begin, run the silico submit subprogram followed by a list of the coordinate 
 <p>You can check which files are in the current directory using the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command.</p>
 </div>
 <p>In additional to individual coordinate files, the contents of entire directories can be submitted <cite>via</cite> the unix wildcard character (*):</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Aromatic/*
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I<span class="w"> </span>Aromatic/*
 </pre></div>
 </div>
 <p>Finally, you may choose to not specify any input coordinates at this time, in which case they can be loaded later using the interactive interface (see <a class="reference internal" href="#interactive-coords"><span class="std std-ref">Adding New Coordinates</span></a>)</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>silico<span class="w"> </span>sub<span class="w"> </span>-I
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>digichem<span class="w"> </span>sub<span class="w"> </span>-I
 </pre></div>
 </div>
 </section>
 <section id="the-interactive-interface">
 <h2>The Interactive Interface<a class="headerlink" href="#the-interactive-interface" title="Link to this heading">#</a></h2>
-<p>Any of the above commands will run the silico submit subprogram in interactive mode, which will open a window that appears as follows:</p>
+<p>Any of the above commands will run the digichem submit subprogram in interactive mode, which will open a window that appears as follows:</p>
 <img alt="_static/submit_tutorial/submit_interface.png" src="_static/submit_tutorial/submit_interface.png" />
 <p>This interface acts similarly to a graphical user interface (GUI).
 The various parts of the interface can be navigated by the arrow keys.
@@ -460,7 +460,7 @@ Among other things, this allows a method to be selected by using its code alone 
 </section>
 <section id="method-queuing">
 <h4>Method Queuing<a class="headerlink" href="#method-queuing" title="Link to this heading">#</a></h4>
-<p>Silico allows multiple methods to be queued up to be performed one after another.
+<p>Digichem allows multiple methods to be queued up to be performed one after another.
 This <cite>in-series</cite> calculation queuing works by taking the output geometry of the previous calculation and automatically submitting it to the next calculation.
 This is particularly useful for calculations that depend on a certain type of optimised geometry.
 For example, the calculation of excited states typically requires a prior optimisation of the geometry which has to be performed as a separate step.
@@ -480,7 +480,7 @@ the output geometry from the previous calculation will automatically be converte
 Information will be shown as each coordinate file is prepared and then submitted.
 Once all files have been processed, the ‘Successfully submitted x file(s)’ line will appear:</p>
 <img alt="_static/submit_tutorial/submission.png" src="_static/submit_tutorial/submission.png" />
-<p>Congratulations, the input coordinates have now been submitted and Silico can be exited (by using the ‘esc’ key), or further calculations can be queued.</p>
+<p>Congratulations, the input coordinates have now been submitted and Digichem can be exited (by using the ‘esc’ key), or further calculations can be queued.</p>
 </section>
 </section>
 
@@ -515,7 +515,7 @@ Once all files have been processed, the ‘Successfully submitted x file(s)’ l
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-coordinate-files">Prepare Coordinate Files</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-to-the-calculation-server">Connect To The Calculation Server</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-silico">Run Silico</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-digichem">Run Digichem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interactive-interface">The Interactive Interface</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-coordinates">Input Coordinates</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-coordinates">Adding New Coordinates</a></li>

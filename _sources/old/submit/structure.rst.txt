@@ -3,14 +3,14 @@
 Calculation Folder Structure
 ============================
 
-Silico will create a series of folders for each coordinate file and each method submitted.
+Digichem will create a series of folders for each coordinate file and each method submitted.
 In each case, the topmost folder that is created will be named after the coordinate file, one directory per file.
 Within this `molecule directory`, a separate folder will then be created for each calculation performed.
 The name of this `calculation directory` will be taken from the method that was used to submit it.
 If the same coordinate file is submitted to the same method more than once, a number will be appended to the calculation directory to ensure each calculation is performed in a unique directory.
 
 .. note::
-	The name of the ‘molecule’ directory is simply taken from the name of each coordinate file; Silico does not try to automatically name structures.
+	The name of the ‘molecule’ directory is simply taken from the name of each coordinate file; Digichem does not try to automatically name structures.
 	
 Within each calculation directory, a number of sub folders will be created. They are as follows:
 
@@ -30,13 +30,13 @@ Output
 Contains output files written by the calculation program, and only those files (or derivatives thereof).
 
 .. note::
-	For Guassian calculations, Silico will automatically convert .chk files to .fchk (before deleting the original .chk) in order to save file space.
+	For Guassian calculations, Digichem will automatically convert .chk files to .fchk (before deleting the original .chk) in order to save file space.
 	Occasionally, the original .chk file is required for post-analysis, in which case this option can be disabled.
 	
 Logs
 ----
 
-Contains log files written by Silico (in plain text).
+Contains log files written by Digichem (in plain text).
 	
 Flags
 -----
@@ -47,7 +47,7 @@ See the section on :ref:`file_flags` for more information about file flags.
 Results
 -------
 
-Contains text result files that are automatically written by Silico during :ref:`post analysis <result_files>`. This folder will only be created once the calculation has been completed.
+Contains text result files that are automatically written by Digichem during :ref:`post analysis <result_files>`. This folder will only be created once the calculation has been completed.
 
 Report
 ------

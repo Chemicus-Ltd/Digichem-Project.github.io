@@ -35,7 +35,7 @@ Digichem currently supports:
  - SLURM
  - PBS/Torque
  
-Which are by far the two most popular options. If your cluster uses a different resource manager, please consider creating an `issue <https://github.com/Digichem-Project/digichem-core/issues>`_ to request support for your manager.
+Which are by far the two most popular options. If your cluster uses a different resource manager, please consider creating an `issue <https://github.com/Chemicus-Ltd/digichem-library/issues>`_ to request support for your manager.
 
 Computational Engines
 ______________________
@@ -50,4 +50,4 @@ Currently, the following computational engines are supported:
 You may have more than one computational engine available, and you can even configure multiple different versions of the same engine if you want to (for example, to support both Gaussian 09 and Gaussian 16).
 See :ref:`setup <setup>` for more information.
 In most cases, these programs will already be installed on your cluster, and you will not have to do anything.
-If you would like to request support for a new computational engine, please consider creating an `issue <https://github.com/Digichem-Project/digichem-core/issues>`_ for it.
+If you would like to request support for a new computational engine, please consider creating an `issue <https://github.com/Chemicus-Ltd/digichem-library/issues>`_ for it.

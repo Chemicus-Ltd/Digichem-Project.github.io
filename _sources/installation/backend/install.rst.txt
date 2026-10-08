@@ -75,7 +75,7 @@ The program binaries are placed immediately inside the `digichem` folder:
     openprattle # Bundled Openprattle binaries and libraries
     oprattle    # Bundled Openprattle executable (used for file interconversions).
 
-Each installation contains a bundled copy of `Openprattle <https://github.com/Digichem-Project/openprattle>`_ 
+Each installation contains a bundled copy of `Openprattle <https://github.com/Chemicus-Ltd/openprattle>`_ 
 , which is free and open-source software.
     
 To make the program available to users, the install location simply needs to be added to their ``$PATH`` variable.

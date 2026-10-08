@@ -2,7 +2,7 @@ digichem convert
 ================
 
 .. argparse::
-   :module: silico.program.main
+   :module: digichem.program.main
    :func: get_argparser
    :prog: digichem
    :path: convert

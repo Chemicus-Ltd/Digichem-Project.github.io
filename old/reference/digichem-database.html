@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>digichem database &#8212; Digichem 7.5.1 documentation</title>
+    <title>digichem database &#8212; Digichem 8.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=266c5f0a"></script>
+    <script src="../../_static/documentation_options.js?v=f663eb4a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.5.1" />
+  <meta name="docsearch:version" content="8.0.0" />
   </head>
   
   
@@ -334,7 +334,7 @@
 <span id="digichem-database-reference"></span><h1>digichem database<a class="headerlink" href="#digichem-database" title="Link to this heading">#</a></h1>
 <section id="reference">
 <h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">digichem</span> <span class="n">database</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">t</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">u</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">digichem</span> <span class="n">database</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">t</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span><span class="p">]</span>
                          <span class="n">file</span>
                          <span class="p">{</span><span class="n">search</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">srh</span><span class="p">,</span><span class="n">count</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">cnt</span><span class="p">,</span><span class="n">insert</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">ins</span><span class="p">,</span><span class="nb">slice</span><span class="p">,</span><span class="n">S</span><span class="p">,</span><span class="n">sli</span><span class="p">,</span><span class="n">delete</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="k">del</span><span class="p">,</span><span class="n">recover</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">rec</span><span class="p">}</span>
                          <span class="o">...</span>
@@ -344,7 +344,7 @@
 <h3>Positional Arguments<a class="headerlink" href="#positional-arguments" title="Link to this heading">#</a></h3>
 <dl class="option-list">
 <dt><kbd>file</kbd></dt>
-<dd><p>the Silico database file to use. If not specified the default location is used</p>
+<dd><p>the Digichem database file to use. If not specified the default location is used</p>
 </dd>
 <dt><kbd>program</kbd></dt>
 <dd><p>Possible choices: search, s, srh, count, c, cnt, insert, i, ins, slice, S, sli, delete, d, del, recover, r, rec</p>
@@ -358,9 +358,6 @@
 <dd><p>tinydb format</p>
 <p>Default: “auto”</p>
 </dd>
-<dt><kbd>-u, --unqlite</kbd></dt>
-<dd><p>unqlite format</p>
-</dd>
 <dt><kbd>-m, --mongita</kbd></dt>
 <dd><p>mongo on-file format</p>
 </dd>
@@ -370,7 +367,7 @@
 <h3>Sub-commands<a class="headerlink" href="#Sub-commands" title="Link to this heading">#</a></h3>
 <section id="search (s, srh)">
 <h4>search (s, srh)<a class="headerlink" href="#search (s, srh)" title="Link to this heading">#</a></h4>
-<p>Export data from a Silico database.</p>
+<p>Export data from a Digichem database.</p>
 <blockquote>
 <div><p>Data is searched for in the database according to a number of given criteria. Entries in the database that match all the given criteria are returned in the format specified.
 Each criterion consists of three main parts: (1) a list of fields, (2) a comparison operator and (3) a match.
@@ -453,7 +450,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: False</p>
 </dd>
 <dt><kbd>-l, --limit</kbd></dt>
-<dd><p>return at most this many results. Use a negative value to set no limit</p>
+<dd><p>return at most this many results (defaults to 100). Use a negative value to set no limit</p>
 <p>Default: 100</p>
 </dd>
 <dt><kbd>-k, --skip</kbd></dt>
@@ -488,7 +485,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 </section>
 <section id="general-options">
 <h5>General Options<a class="headerlink" href="#general-options" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -506,7 +503,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
@@ -539,7 +536,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 <section id="count (c, cnt)">
 <h4>count (c, cnt)<a class="headerlink" href="#count (c, cnt)" title="Link to this heading">#</a></h4>
@@ -599,7 +596,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: False</p>
 </dd>
 <dt><kbd>-l, --limit</kbd></dt>
-<dd><p>return at most this many results. Use a negative value to set no limit</p>
+<dd><p>return at most this many results (defaults to 100). Use a negative value to set no limit</p>
 <p>Default: 100</p>
 </dd>
 <dt><kbd>-k, --skip</kbd></dt>
@@ -610,7 +607,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 </section>
 <section id="general-options_repeat1">
 <h5>General Options<a class="headerlink" href="#general-options_repeat1" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -628,22 +625,23 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 <section id="insert (i, ins)">
 <h4>insert (i, ins)<a class="headerlink" href="#insert (i, ins)" title="Link to this heading">#</a></h4>
-<p>Insert data into a Silico database.</p>
+<p>Insert data into a Digichem database.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">digichem</span> <span class="n">database</span> <span class="n">insert</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">I</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">V</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">OFF</span><span class="p">}]</span>
                          <span class="p">[</span><span class="o">-</span><span class="n">S</span> <span class="p">[</span><span class="n">SETTING</span> <span class="o">...</span><span class="p">]]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">config_files</span> <span class="p">[</span><span class="n">CONFIG_FILES</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">-</span><span class="n">C</span> <span class="p">[</span><span class="n">CALC</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span> <span class="p">[</span><span class="n">MERGE</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">N</span> <span class="p">[</span><span class="n">NUM_CPU</span><span class="p">]]</span>
                          <span class="p">[</span><span class="o">--</span><span class="nb">format</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">log</span><span class="p">,</span><span class="n">yaml</span><span class="p">,</span><span class="n">json</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">alignment</span> <span class="p">[</span><span class="n">ALIGNMENT</span> <span class="o">...</span><span class="p">]]</span>
                          <span class="p">[</span><span class="n">log_files</span> <span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -660,7 +658,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat3" title="Link to this heading">#</a></h5>
 <dl class="option-list">
 <dt><kbd>--force</kbd></dt>
-<dd><p>Force writing to an internal Silico database file.</p>
+<dd><p>Force writing to an internal Digichem database file.</p>
 <p>Default: False</p>
 </dd>
 <dt><kbd>-C, --calc, --calculation</kbd></dt>
@@ -680,11 +678,15 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>the format of the log files to parse, the default is to intelligently guess for each file</p>
 <p>Default: “auto”</p>
 </dd>
+<dt><kbd>--alignment, --ornt</kbd></dt>
+<dd><p>orientation/alignment method</p>
+<p>Default: []</p>
+</dd>
 </dl>
 </section>
 <section id="general-options_repeat2">
 <h5>General Options<a class="headerlink" href="#general-options_repeat2" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -702,12 +704,12 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 <section id="slice (S, sli)">
 <h4>slice (S, sli)<a class="headerlink" href="#slice (S, sli)" title="Link to this heading">#</a></h4>
@@ -715,7 +717,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">digichem</span> <span class="n">database</span> <span class="nb">slice</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">I</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">V</span><span class="p">]</span>
                         <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">OFF</span><span class="p">}]</span>
                         <span class="p">[</span><span class="o">-</span><span class="n">S</span> <span class="p">[</span><span class="n">SETTING</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">config_files</span> <span class="p">[</span><span class="n">CONFIG_FILES</span> <span class="o">...</span><span class="p">]]</span>
-                        <span class="p">[</span><span class="o">-</span><span class="n">t</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">u</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">homo</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span>
+                        <span class="p">[</span><span class="o">-</span><span class="n">t</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">homo</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span>
                         <span class="p">[</span><span class="o">--</span><span class="n">lumo</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">beta</span><span class="o">-</span><span class="n">homo</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span>
                         <span class="p">[</span><span class="o">--</span><span class="n">beta</span><span class="o">-</span><span class="n">lumo</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">dest</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span>
                         <span class="p">[</span><span class="o">--</span><span class="n">singlet</span><span class="o">-</span><span class="n">energy</span> <span class="p">[</span><span class="n">CRITERIA</span> <span class="o">...</span><span class="p">]]</span>
@@ -747,14 +749,11 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <dd><p>tinydb format</p>
 <p>Default: “auto”</p>
 </dd>
-<dt><kbd>-u, --unqlite</kbd></dt>
-<dd><p>unqlite format</p>
-</dd>
 <dt><kbd>-m, --mongita</kbd></dt>
 <dd><p>mongo on-file format</p>
 </dd>
 <dt><kbd>--force</kbd></dt>
-<dd><p>Force writing to an internal Silico database file.</p>
+<dd><p>Force writing to an internal Digichem database file.</p>
 <p>Default: False</p>
 </dd>
 <dt><kbd>--homo</kbd></dt>
@@ -784,7 +783,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: False</p>
 </dd>
 <dt><kbd>-l, --limit</kbd></dt>
-<dd><p>return at most this many results. Use a negative value to set no limit</p>
+<dd><p>return at most this many results (defaults to 100). Use a negative value to set no limit</p>
 <p>Default: 100</p>
 </dd>
 <dt><kbd>-k, --skip</kbd></dt>
@@ -795,7 +794,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 </section>
 <section id="general-options_repeat3">
 <h5>General Options<a class="headerlink" href="#general-options_repeat3" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -813,16 +812,16 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 <section id="delete (d, del)">
 <h4>delete (d, del)<a class="headerlink" href="#delete (d, del)" title="Link to this heading">#</a></h4>
-<p>Delete data from a Silico database.</p>
+<p>Delete data from a Digichem database.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">digichem</span> <span class="n">database</span> <span class="n">delete</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">I</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">V</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">OFF</span><span class="p">}]</span>
                          <span class="p">[</span><span class="o">-</span><span class="n">S</span> <span class="p">[</span><span class="n">SETTING</span> <span class="o">...</span><span class="p">]]</span>
@@ -847,14 +846,14 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--force</kbd></dt>
-<dd><p>Force writing to an internal Silico database file.</p>
+<dd><p>Force writing to an internal Digichem database file.</p>
 <p>Default: False</p>
 </dd>
 </dl>
 </section>
 <section id="general-options_repeat4">
 <h5>General Options<a class="headerlink" href="#general-options_repeat4" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -872,22 +871,23 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 <section id="recover (r, rec)">
 <h4>recover (r, rec)<a class="headerlink" href="#recover (r, rec)" title="Link to this heading">#</a></h4>
-<p>Insert data from a temporary cache into a Silico database.</p>
+<p>Insert data from a temporary cache into a Digichem database.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">digichem</span> <span class="n">database</span> <span class="n">recover</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">I</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">V</span><span class="p">]</span>
                           <span class="p">[</span><span class="o">--</span><span class="n">log_level</span> <span class="p">{</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">OFF</span><span class="p">}]</span>
                           <span class="p">[</span><span class="o">-</span><span class="n">S</span> <span class="p">[</span><span class="n">SETTING</span> <span class="o">...</span><span class="p">]]</span>
                           <span class="p">[</span><span class="o">--</span><span class="n">config_files</span> <span class="p">[</span><span class="n">CONFIG_FILES</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span>
                           <span class="p">[</span><span class="o">-</span><span class="n">C</span> <span class="p">[</span><span class="n">CALC</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span> <span class="p">[</span><span class="n">MERGE</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">N</span> <span class="p">[</span><span class="n">NUM_CPU</span><span class="p">]]</span>
                           <span class="p">[</span><span class="o">--</span><span class="nb">format</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">log</span><span class="p">,</span><span class="n">yaml</span><span class="p">,</span><span class="n">json</span><span class="p">}]</span>
+                          <span class="p">[</span><span class="o">--</span><span class="n">alignment</span> <span class="p">[</span><span class="n">ALIGNMENT</span> <span class="o">...</span><span class="p">]]</span>
                           <span class="p">[</span><span class="n">log_files</span> <span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -904,7 +904,7 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat6" title="Link to this heading">#</a></h5>
 <dl class="option-list">
 <dt><kbd>--force</kbd></dt>
-<dd><p>Force writing to an internal Silico database file.</p>
+<dd><p>Force writing to an internal Digichem database file.</p>
 <p>Default: False</p>
 </dd>
 <dt><kbd>-C, --calc, --calculation</kbd></dt>
@@ -924,11 +924,15 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>the format of the log files to parse, the default is to intelligently guess for each file</p>
 <p>Default: “auto”</p>
 </dd>
+<dt><kbd>--alignment, --ornt</kbd></dt>
+<dd><p>orientation/alignment method</p>
+<p>Default: []</p>
+</dd>
 </dl>
 </section>
 <section id="general-options_repeat5">
 <h5>General Options<a class="headerlink" href="#general-options_repeat5" title="Link to this heading">#</a></h5>
-<p>General options that control various aspects of silico</p>
+<p>General options that control various aspects of digichem</p>
 <dl class="option-list">
 <dt><kbd>-I, --interactive</kbd></dt>
 <dd><p>Run this command interactively</p>
@@ -946,12 +950,12 @@ Each operator can optionally be prefixed with an exclamation mark (!) to negate 
 <p>Default: []</p>
 </dd>
 <dt><kbd>--config_files</kbd></dt>
-<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at silico/data/config/silico.yaml) and user config file (at ~/.config/silico/silico.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
+<dd><p>An additional config file to read from. See the master config file for possible config options. Note that the master config file (at digichem/data/config/digichem.yaml) and user config file (at ~/.config/digichem/digichem.yaml) are always read automatically and do not need to be specified here. Multiple files may be given and will be processed in the order specified (the last having highest priority)</p>
 <p>Default: []</p>
 </dd>
 </dl>
 </section>
-<p>Digichem V7.5.1. Written by Oliver S. Lee. Last updated 08/05/2026.</p>
+<p>Digichem V8.0.0. Written by Oliver S. Lee. Last updated 07/10/2026.</p>
 </section>
 </section>
 </section>

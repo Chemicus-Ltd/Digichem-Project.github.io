@@ -86,7 +86,7 @@ If your server uses OTP, switch the **I use a one-time password** option to on, 
     One-time password authentication uses `Keyboard-Interactive Authentication <https://docs.ssh.com/manuals/server-zos-product/55/Keyboard-interactive.html>`_
     behind the scenes. Because this is most commonly used for challenge/response type authentication where the response changes regularly (like OTP),
     Digichem doesn't currently offer to store 'passwords' for Keyboard-Interactive Authentication. If this would be useful for your setup however,
-    please do let us know by `creating an issue <https://github.com/Digichem-Project/build-boy/issues>`_ for it.
+    please do let us know by `creating an issue <https://github.com/Chemicus-Ltd/build-boy/issues>`_ for it.
 
 Using a key file
 ===============

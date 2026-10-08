@@ -163,7 +163,7 @@ rsmi,Reaction SMILES format,✅,✅,❌
 rxn,MDL RXN format,✅,✅,❌
 sd,MDL MOL format,✅,✅,❌
 sdf,MDL MOL format,✅,✅,❌
-si,Silico Input Format,✅,✅,✅
+si,Digichem Input Format,✅,✅,✅
 siesta,SIESTA format,✅,❌,❌
 smi,SMILES format,✅,✅,❌
 smiles,SMILES format,✅,✅,❌
